@@ -1,0 +1,2 @@
+'CenteredCubeCovering.cost_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.balanced_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
