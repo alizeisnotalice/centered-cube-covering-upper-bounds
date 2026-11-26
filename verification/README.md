@@ -1,15 +1,30 @@
 # 复现
 
-## 编译与计算
+## 编译
 
 使用 TeX Live 或 MacTeX 的 XeLaTeX，含 CTeX、Fandol、AMS 和 hyperref。
 
 ```sh
 (cd paper/source && latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex)
-python3 verification/verify_constant.py
 ```
 
-[七维证书](constant_certificate.json)与[本次复算](release-check.json)使用 Python 标准库有理数算术。脚本通过对数的正项级数和有理余项上界，验证附表中 $n=7$ 的覆盖费用严格低于 $24.554960525965$。高维的分析步骤见论文。
+## 有限维复算
+
+从仓库根目录运行。全表脚本读取[各维数附表](../paper/dimension-table.md)的有理参数与上界，用对数正项级数及有理余项上界核验 R77 覆盖费用严格低于各行数值。它将 $\log t$ 拆为整数倍的 $\log 2$ 与归约到 $[1,2)$ 后的对数。
+
+```sh
+python3 verification/verify_constant.py --table
+```
+
+### 七维证书与命令
+
+[原有理数证书](constant_certificate.json) · [v1 复算输出](release-check.json)
+
+默认命令保留原证书的参数和算法，核验 $C_7<24.554960525965$。
+
+```sh
+python3 verification/verify_constant.py
+```
 
 ## Lean
 
