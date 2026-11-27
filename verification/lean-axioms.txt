@@ -1,2 +1,17 @@
 'CenteredCubeCovering.cost_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CenteredCubeCovering.balanced_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.cost_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.cost_sub_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.cost_at_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.lt_of_discriminant_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.lt_of_discriminant_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.Certificates.atanhUpper_t7_le' depends on axioms: [propext, Classical.choice, Quot.sound, native_decide 计算反射公理]
+'CenteredCubeCovering.Certificates.discGap7_sq' depends on axioms: [propext, Classical.choice, Quot.sound, native_decide 计算反射公理]
+'CenteredCubeCovering.Certificates.seven_dim_rational' depends on axioms: [propext, Classical.choice, Quot.sound, native_decide 计算反射公理]
+'CenteredCubeCovering.Certificates.seven_dim_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound, native_decide 计算反射公理]
+'CenteredCubeCovering.Certificates.cantelli_scalar_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.Certificates.atanhUpper_256_231_lt' depends on axioms: [propext, Classical.choice, Quot.sound, native_decide 计算反射公理]
+
+说明：七维证书与两个 atanh 有理门槛使用 native_decide 做原生整数运算，因此多出一条
+各定理自带的 `_native.native_decide.ax` 计算反射公理；没有使用 sorryAx。
+TopLevel.lean 的桥接定理未附 #print axioms，其证明只使用 Mathlib 已验证定理。

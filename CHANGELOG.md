@@ -1,3 +1,17 @@
+# Unreleased
+
+- Lean 工程升级为带 Mathlib v4.36.0 的 Lake 项目。
+- 新增与下界项目一致的弱型常数定义与顶层桥接定理（一般 $L^1$ 输入、全尺度）。
+- 新增七维有理数证书的 Lean 验证及实数根式费用推论；新增 Cantelli 终端有理门槛。
+- 新增 `Global.lean`：R77 参数定义、`B_n(t)>0`、`global_R77` 与 `seven_dim_global` 条件全局定理。
+- 新增 `Energy.lean`：抽象双边能量缺额引理（Tonelli + 测度可加性，显式亏损测度）。
+- 新增 `FiniteCovering.lean`：覆盖引理的测度论核心（权重函数逐点支配阈值推出剩余集合测度上界）。
+- 新增 `Greedy.lean`：有限贪心选择算法、增量权重、资格条件与单步最大半径性质。
+- `Global.lean` 增加有限尺度角点基恒等式与逐点极限定理。
+- 新增 `Limit.lean`：用控制收敛定理证明 $J_a(n,t)\to I_n(t)$。
+- 新增 `FiniteLimit.lean`：证明 $J_a(t)\to B_n(t)$、finiteCost 极限与 `global_R77_from_finiteCosts`。
+- 明确剩余工作：有限覆盖选择、载荷估计、能量缺额仍待形式化，以解除全局定理的费用假设；R90、R91 单列。
+
 # v1.0.0
 
 首次公开归档第 77 轮覆盖论文、各维数附表和七维有理数证书，并提供覆盖费用的 Lean 证明。第 90、91 轮进展见项目首页。
