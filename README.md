@@ -52,3 +52,7 @@ For every integer dimension `n ≥ 1` and every real `t > 1`, Lean checks the
 original `B_n(t) > 0` and `C_n ≤ (√A_n(t) + √B_n(t))²`. This is the exact
 parameterized manuscript bound, not a claim that `C_n ≤ n log n` in every
 dimension. Entrypoint: [ExactMain.lean](lean/verified/covering-exact/ExactMain.lean).
+
+The separately verified strict `Cₙ < n log n` bound is available in
+[the eventual-bound proof](lean/verified/covering-eventual/README.md). Its
+quantifier is **all sufficiently large** positive integer dimensions.
