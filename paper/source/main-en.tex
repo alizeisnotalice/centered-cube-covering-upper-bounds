@@ -1,0 +1,2411 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,listings,fancyhdr,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\parskip}{0.25em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{known}{Theorem}
+\renewcommand{\theknown}{\Alph{known}}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\dint}{\,\mathrm d}
+\DeclareMathOperator{\supp}{supp}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Explicit weak-type bounds for the centered cubic maximal operator}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,
+  breaklines=true,frame=single,rulecolor=\color{black!25},
+  xleftmargin=0.5em,xrightmargin=0.5em}
+\newcommand{\Fcal}{\mathcal F}
+\title{Covering Estimates and High-Dimensional Weak-Type Bounds for the Centered Cubic Maximal Operator}
+\input{authors-en}
+\date{}
+\begin{document}\maketitle\vspace{-2em}
+\begin{abstract}
+We study the weak-type $(1,1)$ constant $C_n$ of the centered maximal
+operator over axis-parallel cubes with respect to Lebesgue measure.
+A finite covering selected by radius retains the actual increments from one
+selection history. A bounded inverse column product weight and a radial
+weight on the target calibrate the row and column integrals of a capture
+kernel. First- and second-order profiles on the target faces control the mean
+and centered variance of the logarithmic weight on each source face.
+A facewise application of Cantelli's inequality gives a uniform retained
+fraction, and a two-sided energy comparison gives a common deficit.
+For every integer $n$ with $\log n\ge8192$, where the logarithm is natural, we prove
+\[
+ C_n\le\Fcal\!\left(A_n(t),B_n(t)-\frac{291}{1000}n\right)
+ <n\log n-n\log\log n-\frac{47}{250}n,
+ \qquad t=\frac{256n}{231\log n}.
+\]
+Here $A_n,B_n$ are explicit functions from the finite covering, and
+$\Fcal(A,B)=(\sqrt A+\sqrt B)^2$.
+The proof supplies the finite thresholds, controls the infinite tails, and
+extends the estimate to arbitrary $L^1$ inputs and all positive common radii.
+For $\log n\ge2^{30}$, a different parameter choice gives the stronger bound
+$C_n<n\log n-n\log\log n-(23/100)n$. The leading coefficient is $1$.
+\end{abstract}
+\noindent\textbf{Keywords:} centered maximal operator; cubes; weak type $(1,1)$; covering selection; dimension dependence
+
+\section{Introduction}
+For $x\in\R^n$ and $r>0$, let $Q(x,r)=x+(-r,r)^n$ and define
+\begin{equation}\label{eq:maximal}
+ M_nf(x)=\sup_{r>0}\frac1{(2r)^n}\int_{Q(x,r)}|f(y)|\dint y,
+ \qquad f\in L^1(\R^n).
+\end{equation}
+The cube is centered at $x$ and axis-parallel, with the same radius in
+every coordinate. The underlying measure is Lebesgue measure. The optimal
+weak-type constant is
+\begin{equation}\label{eq:constant}
+ C_n=\sup_{\norm f_1>0,\,\lambda>0}
+ \frac{\lambda|\{M_nf>\lambda\}|}{\norm f_1}.
+\end{equation}
+Open and closed cubes give the same averages.
+
+Covering selection for symmetric convex bodies gives a basic upper bound on
+the growth of the constant with dimension.
+\begin{known}[Stein--Str\"omberg]\label{known:SS}
+For the centered maximal operator defined by any bounded open symmetric
+convex body, the Lebesgue weak-type $(1,1)$ constant is $O(n\log n)$.
+\cite[Section~2, pp.~260--263]{SS83}
+\end{known}
+\begin{known}[Aldaz]\label{known:aldaz}
+For every fixed $\varepsilon>0$ and all sufficiently large dimensions, the
+centered maximal operator over balls of any norm has weak-type constant at
+most $(2+3\varepsilon)n\log n$. \cite[Theorem~5.2]{Aldaz17}
+\end{known}
+\begin{known}[Aldaz]\label{known:generic}
+The Lebesgue weak-type constant for centered axis-parallel cubes satisfies
+$C_n\le2^n$. \cite[Corollary~3.5]{Aldaz20}
+\end{known}
+The finite selection in Theorem~A controls both the measure of the covering
+and weighted overlap. Theorem~B applies to the broader geometry of norm
+balls, while Theorem~C gives a comparison in every dimension. We use finite
+selection to determine how the coordinatewise sections of a cube can
+improve its weighted overlap estimate.
+
+Summing the worst earlier contribution independently at each later position
+can count the same earlier increment repeatedly. We therefore compare two
+families of increments within a single finite selection history and bound
+the number of later positions that can capture a given source. We match
+radii in two separated radial intervals along an antidiagonal band.
+The key estimate is a two-sided integral deficit lemma: the row integrals of
+the capture kernel give the required contributions, and the column integrals
+bound the reuse of sources. The same bounded source weight enters both
+integrals, so the two estimates determine the deficit jointly.
+
+For $t>1$, define
+\begin{align}
+ A_n(t)&=(1+1/t)^n,\label{eq:A}\\
+ B_n(t)&=1-\left(\frac{1+1/t}{2}\right)^n+n\log t
+ -\frac n2\int_1^t\left(1+\frac1{2t}-\frac1{2\rho}\right)^{n-1}
+                         \frac{\dint\rho}{\rho},\label{eq:B}\\
+ \Fcal(A,B)&=(\sqrt A+\sqrt B)^2\qquad(A,B>0).\notag
+\end{align}
+\begin{theorem}\label{thm:main}
+For every integer $n\ge1$ and every $t>1$, we have $B_n(t)>0$ and
+\begin{equation}\label{eq:main}
+ C_n\le\Fcal(A_n(t),B_n(t)).
+\end{equation}
+\end{theorem}
+This covering formula is the starting point for the improvements below.
+All logarithms are natural.
+\begin{theorem}\label{thm:explicit}
+For every integer $n$ with $L=\log n\ge2^{20}$, set
+\[
+ x=93L/100,\qquad t=n/x,\qquad T_n=nL-n\log L,
+\]
+\[
+ \gamma=\frac{172531397335235056462877787662549380239}
+ {1643616601687301779182642153860479582208},\qquad
+ \Phi=\Fcal(A_n(t),B_n(t)-\gamma n).
+\]
+Then $B_n(t)>\gamma n$ and
+\begin{equation}\label{eq:main-explicit}
+ C_n\le\Phi<T_n-n/40.
+\end{equation}
+\end{theorem}
+The proof calibrates both the capture count on a maximal source face and
+the inverse weight of a fixed face coordinate. The pointwise relation
+between target face counts and intersection lengths then gives a smaller
+upper bound on the column integral. We control the truncation loss by
+Chebyshev's inequality on each full source face, before mixing the face
+probabilities. Section~\ref{subsec:finite-guards} gives quantitative
+geometric and probability estimates, bounds both exponential tails, and
+evaluates the full scalar cost. The leading coefficient of $n\log n$ is
+still $1$.
+
+\begin{theorem}\label{thm:profile}
+For every integer $n$ with $L=\log n\ge2^{30}$, set
+\[
+ t=\frac{1000n}{917L},\qquad
+ \Phi_{\rm p}=\Fcal(A_n(t),B_n(t)-(317/1000)n).
+\]
+Then $B_n(t)>(317/1000)n$ and
+\[
+ C_n\le\Phi_{\rm p}<T_n-(23/100)n.
+\]
+\end{theorem}
+This construction combines the first-order target profile with the radial
+calibration. The constant $23/100$ follows from the exact logarithmic cost
+in $\Phi_{\rm p}$ and the sum of the positive remainder terms. Each
+parameter choice gives the full square-root formula on its stated range.
+
+\begin{theorem}\label{thm:cantelli}
+For every integer $n$ with $L=\log n\ge8192$, set
+\[
+ t=\frac{256n}{231L},\qquad
+ \Phi_*=\Fcal(A_n(t),B_n(t)-(291/1000)n).
+\]
+Then $B_n(t)>(291/1000)n$ and
+\[
+ C_n\le\Phi_*<T_n-(47/250)n.
+\]
+\end{theorem}
+The two target profiles both retain the capture indicator. They bound the
+mean and the centered variance, respectively, on each source face.
+Cantelli's inequality uses a one-sided deviation and retains the stated
+deficit at a smaller dimension threshold.
+Sections~\ref{subsec:cantelli-profiles}--\ref{subsec:cantelli-finish} contain
+the full proof. On $L\ge2^{30}$ the full expression in
+Theorem~\ref{thm:profile} is smaller. Section~\ref{sec:application}
+compares the exact expressions on their respective ranges.
+
+We use finite selection and dilation as in Theorem~A. We first use the faces
+of a cubical shell to bound the corner contribution, and then construct a
+bounded inverse column product weight. Cancellation in the one-dimensional
+reference mean and a continuous matching step give a product estimate. The
+counts at the two endpoint radii for the same target then calibrate the face
+counts at intermediate radii. Facewise inverse probability bounds and
+pointwise column couplings put both estimates on compatible scales. The
+two-sided energy comparison gives a deficit for the actual increments.
+Using a strictly smaller capture radius transfers the construction to the
+centers of cubes in the same finite selection history.
+Section~2 establishes the finite selection. Section~3 proves the covering
+formula, the energy improvement, the Cantelli estimate from the two
+profiles, and the explicit thresholds. Section~4 compares the full cost
+functions and describes the range of the pointwise estimates.
+
+\section{Preliminaries}
+\subsection{Level sets and finite coverings}
+Write $\norm{x}_\infty=\max_i|x_i|$. If $Q=Q(y,r)$, write $dQ$ for the cube
+with the same center $y$ and radius multiplied by $d$.
+
+\begin{lemma}\label{lem:open}
+For $f\in L^1(\R^n)$, the average at each fixed radius in
+\eqref{eq:maximal} is continuous. Thus $\{M_nf>\lambda\}$ is open.
+If a constant $K$ satisfies $\lambda |F|\le K\norm f_1$ for every compact
+subset $F$ of this open set, then
+$\lambda|\{M_nf>\lambda\}|\le K\norm f_1$.
+\end{lemma}
+\begin{proof}
+A translation of the center by $h$ changes the average by at most
+$(2r)^{-n}\norm{\tau_h|f|-|f|}_1$, uniformly in the center. This tends to
+zero as $h\to0$. A supremum of continuous functions is lower semicontinuous.
+The last claim follows from the inner regularity of Lebesgue measure, without
+any initial finiteness assumption on the open set.
+\end{proof}
+
+\subsection{Finite selection with a threshold}
+We connect the covering problem to a pointwise estimate for weighted overlap.
+Fix
+\begin{equation}\label{eq:parameters}
+ t>1,\qquad a>2t,\qquad b=a(1+1/t),\qquad \tau>0.
+\end{equation}
+From a finite family of open cubes, select $Q_j=Q(y_j,r_j)$ recursively.
+Once $Q_j$ is selected, put
+\begin{equation}\label{eq:increments}
+ I_j=Q_j\setminus\bigcup_{i<j}Q_i,\qquad
+ v_j=|I_j|,\qquad w_j=\frac{v_j}{(2ar_j)^n}.
+\end{equation}
+At each step, select a cube of largest radius among the unselected cubes
+whose centers satisfy
+\begin{equation}\label{eq:eligible}
+ \sum_{i<j}w_i\one_{bQ_i}(y_j)\le\tau.
+\end{equation}
+Stop if none is eligible. Once defined, the quantities $I_j,v_j,w_j$
+do not change. The empty sum is zero, so a nonempty input family admits
+a first selection. Adding nonnegative terms can only make
+\eqref{eq:eligible} harder to satisfy, so the selected radii are
+nonincreasing. The increments $I_j$ are pairwise disjoint and
+$\sum_j v_j=|\bigcup_j Q_j|$.
+
+\begin{lemma}\label{lem:cover}
+The selection above satisfies
+\begin{equation}\label{eq:cover}
+ \left|\bigcup_{\text{all input cubes}}Q\right|
+ \le \left(1+\frac{(1+1/t+1/a)^n}{\tau}\right)\sum_jv_j.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Q_\eta=Q(y_\eta,r_\eta)$ be an unselected cube.
+It was ineligible before the first selection of a cube of radius strictly
+less than $r_\eta$, if there is such a selection. Otherwise it was
+ineligible at termination. In either case the largest-radius rule gives
+\[
+ \sum_{j:r_j\ge r_\eta}w_j\one_{bQ_j}(y_\eta)>\tau.
+\]
+For each $x\in Q_\eta$, the corresponding indices $j$ satisfy
+$\norm{x-y_j}_\infty<r_\eta+br_j\le(b+1)r_j$.
+Hence $\sum_jw_j\one_{(b+1)Q_j}(x)>\tau$ throughout the union of the
+unselected cubes. Integrating gives the following upper bound for the measure
+of that union:
+\[
+ \frac1\tau\sum_jw_j|(b+1)Q_j|
+ =\frac1\tau\left(\frac{b+1}{a}\right)^n\sum_jv_j .
+\]
+Adding the measure of the union of the selected cubes yields \eqref{eq:cover}.
+\end{proof}
+\section{Main proof}
+We first bound the contribution not directly controlled by the selection rule,
+and then transfer the estimate to the original maximal operator. Write
+\[
+ W(x)=\sum_jw_j\one_{aQ_j}(x),\qquad
+ \alpha=\frac{a}{a+1},\qquad c=\frac{b-1}{a+1}>1.
+\]
+\subsection{Localizing the remaining increments to a truncated region}
+\begin{lemma}\label{lem:load}
+Let $m(z)=\max(1,\norm z_\infty)$ and define
+\begin{equation}\label{eq:H}
+ H(u;c,t)=2^{-n}
+ \int_{\substack{\norm z_\infty<t\\
+                  \norm{u-z}_\infty\ge c\,m(z)}}
+                  m(z)^{-n}\dint z.
+\end{equation}
+If $W(x)>0$, then there exists $u$ with $\norm u_\infty<\alpha$ such that
+\begin{equation}\label{eq:load}
+ W(x)\le\tau+a^{-n}+\alpha^{-n}H(u;c,t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Among the selected cubes contributing positively to $W(x)$, choose a cube of
+smallest radius, breaking ties in favor of the cube $Q_k$ selected last.
+Translate and dilate by a common factor so that $x=0$ and $r_k=1$.
+The weights $w_j$ do not change, and every other positive contribution has $j<k$.
+
+Call an index in this sum captured if $y_k\in bQ_j$. The captured terms form
+a nonnegative subsum of \eqref{eq:eligible} at the selection of $Q_k$, so
+their sum is at most $\tau$. The self-contribution satisfies $w_k\le a^{-n}$.
+For an uncaptured term contributing positively, we have
+\[
+ \norm{y_k-y_j}_\infty\ge br_j,\quad
+ \norm{y_j}_\infty<ar_j,\quad
+ \norm{y_k}_\infty<a .
+\]
+If $r_j\ge t$, then
+$\norm{y_k-y_j}_\infty<a+ar_j\le br_j$, a contradiction.
+Thus every such term satisfies $1\le r_j<t$.
+
+For a point $y$ in the corresponding increment, put $z=y/(a+1)$ and
+$u=y_k/(a+1)$. Since $y\in Q_j$ and $0\in aQ_j$, we have
+$\norm z_\infty<r_j<t$, hence $r_j\ge m(z)$.
+The reverse triangle inequality also gives
+\[
+ \norm{u-z}_\infty>
+      \frac{b-1}{a+1}r_j\ge c\,m(z).
+\]
+Each actual increment therefore maps into the domain of integration in
+\eqref{eq:H}. The increments are pairwise disjoint, and
+$\dint y=(a+1)^n\dint z$, so their weights sum to at most
+\[
+ \frac{(a+1)^n}{2^na^n}
+ \int_{\substack{\norm z_\infty<t\\
+                  \norm{u-z}_\infty\ge c\,m(z)}}
+                  m(z)^{-n}\dint z.
+\]
+Adding the captured terms and the self-contribution proves the claim.
+\end{proof}
+
+\subsection{Coordinatewise monotonicity of the truncated integral}
+\begin{lemma}\label{lem:corner}
+If $c>1$, $t>1$, and $0<\alpha<1$, then $H(u;c,t)$ is nondecreasing in
+each $|u_i|\in[0,\alpha]$. In particular,
+\[
+ H(u;c,t)\le H(\alpha\one;c,t)
+ \quad\text{for every }\norm u_\infty\le\alpha.
+\]
+\end{lemma}
+\begin{proof}
+Reflecting the coordinates as necessary, assume $0\le u_i\le\alpha$.
+Within $\norm z_\infty<1$, the captured region is the intersection of
+$(-1,1)^n$ with $u+(-c,c)^n$. Its $i$th side has length
+$L_i(1)=\min(2,1+c-u_i)$. Its normalized uncaptured volume is consequently
+$1-2^{-n}\prod_iL_i(1)$, nondecreasing in each $u_i$.
+
+For a cube shell with $1\le\rho<t$, set
+\[
+ L_i(\rho)=\min\bigl(2\rho,(1+c)\rho-u_i\bigr),\qquad
+ N_i(\rho)=1+\one_{\{u_i<(c-1)\rho\}}.
+\]
+The positive face $z_i=\rho$ is always captured in the $i$th coordinate.
+The negative face $z_i=-\rho$ is captured in that coordinate precisely
+when $u_i<(c-1)\rho$. Thus the total captured face measure is
+\begin{equation}\label{eq:shell}
+ S(\rho,u)=\sum_{i=1}^n
+                 N_i(\rho)\prod_{\ell\ne i}L_\ell(\rho).
+\end{equation}
+Each term is nonincreasing in every $u_i$. The capture condition is strict:
+equality can occur on an entire face, but for fixed $u,c$ it occurs at
+only finitely many radii $\rho$.
+
+Apart from the null set where two coordinates attain the largest absolute
+value, we can parametrize each shell by one face $z_i=\pm\rho$ and the
+remaining coordinates. The volume Jacobian is one. Integrating over these
+faces gives
+\begin{align}\label{eq:H-shell}
+ H(u;c,t)
+ &=1-2^{-n}\prod_iL_i(1)\\
+ &\quad+2^{-n}\int_1^t\rho^{-n}
+       \bigl[2n(2\rho)^{n-1}-S(\rho,u)\bigr]\dint\rho.\notag
+\end{align}
+Together with the monotonicity in \eqref{eq:shell}, this proves the claim.
+For $n=1$ the empty product equals one, and the same argument applies.
+\end{proof}
+
+\subsection{The corner integral and the finite-parameter estimate}
+\begin{proposition}\label{prop:finite}
+For parameters in the range \eqref{eq:parameters}, put
+\begin{equation}\label{eq:Ja}
+ J_a(t)=1-\left(\frac{1+c-\alpha}{2}\right)^n+n\log t
+ -\frac n2\int_1^t
+       \left(\frac{1+c-\alpha/\rho}{2}\right)^{n-1}
+                           \frac{\dint\rho}{\rho}.
+\end{equation}
+Then
+\begin{equation}\label{eq:finiteC}
+ C_n\le
+ \left(1+\frac{(1+1/t+1/a)^n}{\tau}\right)
+ \bigl[\tau+a^{-n}+\alpha^{-n}J_a(t)\bigr].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Since
+\[
+ c-1=\frac{a/t-2}{a+1}>0,\qquad
+ \frac{\alpha}{c-1}=\frac{at}{a-2t}>t,
+\]
+at the comparison corner $u=\alpha\one$ exactly one face in each
+coordinate direction is captured for each $1\le\rho\le t$.
+The intersection length in each remaining coordinate is $(1+c)\rho-\alpha$.
+Put
+\[
+ \ell_a(\rho)=\frac{1+c-\alpha/\rho}{2}
+ =\alpha\left(1+\frac1{2t}-\frac1{2\rho}\right).
+\]
+Then $0<\ell_a(\rho)\le\ell_a(t)=\alpha<1$.
+Equation \eqref{eq:H-shell} gives $H(\alpha\one;c,t)=J_a(t)$: the full
+shell contributes $n\,\dint\rho/\rho$, and the $n$ captured faces contribute
+$\frac n2\ell_a(\rho)^{n-1}\dint\rho/\rho$.
+Lemmas \ref{lem:load} and \ref{lem:corner} now give
+\[
+ W(x)\le\tau+a^{-n}+\alpha^{-n}J_a(t)
+ \qquad(x\in\R^n).
+\]
+
+Take any $f\in L^1(\R^n)$ and $\lambda>0$, and let $F$ be a compact subset
+of $\{M_nf>\lambda\}$. For each $x\in F$ there is a witnessing radius
+$R_x>0$ such that $\int_{Q(x,R_x)}|f|>\lambda(2R_x)^n$.
+The smaller cubes $Q(x,R_x/a)$ cover $F$. Take a finite subcover and
+apply the selection rule of Section 2. The $a$-fold dilation of every
+selected cube remains a witnessing cube for the original operator. Thus
+\begin{align*}
+ \lambda\sum_jv_j
+ &\le\sum_jw_j\int_{aQ_j}|f(y)|\dint y\\
+ &=\int_{\R^n}|f(y)|W(y)\dint y
+ \le\bigl[\tau+a^{-n}+\alpha^{-n}J_a(t)\bigr]\norm f_1.
+\end{align*}
+Apply Lemma \ref{lem:cover} to bound $|F|$, then use inner regularity
+as in Lemma \ref{lem:open} to obtain \eqref{eq:finiteC}.
+The argument allows arbitrary positive witnessing radii and general $L^1$ inputs.
+\end{proof}
+
+\subsection{Passing to the scalar limit}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $n,t,\tau$ and let $a\to\infty$ in Proposition~\ref{prop:finite}.
+Then $\alpha\to1$ and $c\to1+1/t$.
+The integrand in \eqref{eq:Ja} converges uniformly on the fixed compact
+interval $[1,t]$, so $J_a(t)\to B_n(t)$.
+The left-hand side of \eqref{eq:finiteC} is the same optimal operator
+constant for every $a$. Taking the limit on the numerical right-hand side gives
+\[
+ C_n\le
+ \left(1+\frac{A_n(t)}{\tau}\right)\bigl(\tau+B_n(t)\bigr).
+\]
+The finite cover, selection order and increments are all allowed to depend on $a$.
+
+To check positivity, let $\ell(\rho)=1+1/(2t)-1/(2\rho)$.
+On $[1,t]$ we have $0<\ell(\rho)\le1$, so
+\[
+ B_n(t)=
+ 1-\left(\frac{1+1/t}{2}\right)^n
+ +n\int_1^t\left[1-\tfrac12\ell(\rho)^{n-1}\right]
+                    \frac{\dint\rho}{\rho}>0.
+\]
+Both $A_n$ and $B_n$ are positive. Expanding the preceding upper bound as
+$A_n+B_n+\tau+A_nB_n/\tau$ and choosing
+$\tau=\sqrt{A_nB_n}$ yields \eqref{eq:main}.
+\end{proof}
+
+
+For the shell calculations below, write the original corner capture integral as
+\[
+ \ell_t(\rho)=1+\frac1{2t}-\frac1{2\rho},\qquad
+ I_n(t)=\int_1^t\ell_t(\rho)^{n-1}\frac{\dint\rho}{\rho}.
+\]
+Here $I_n$ always denotes the single-corner shell integral in \eqref{eq:B}.
+
+\begin{lemma}\label{lem:integral-uniform}
+For all $n\ge2$ and $t>1$,
+\[
+ 0\le I_n(t)\le
+ \min\left\{\log t,\ \log_+(t/n)+8+\log2,\ \frac{2t}{n-1}\right\},
+ \qquad \log_+s=\max(0,\log s).
+\]
+\end{lemma}
+\begin{proof}
+The first bound follows from $0<\ell_t\le1$.
+On $1\le\rho\le t/2$ we have
+$\ell_t(\rho)^{n-1}\le e^{-n/(8\rho)}$.
+On the subinterval with $\rho\le n$, the inequality $e^{-s}\le1/s$
+bounds the integral by $\int_0^n(8/n)\,\dint\rho=8$.
+The contribution with $\rho\ge n$ is at most $\log_+(t/n)$.
+The remaining interval $[\max(1,t/2),t]$ has logarithmic length at most
+$\log2$. Empty subintervals contribute nothing, so the argument covers all $t>1$.
+Finally,
+$\ell_t(\rho)^{n-1}\le
+\exp[-(n-1)(1/\rho-1/t)/2]$. Substituting $v=1/\rho-1/t$ gives
+\[
+ I_n(t)\le\int_0^{1-1/t}
+ \frac{e^{-(n-1)v/2}}{v+1/t}\,\dint v
+ \le t\int_0^\infty e^{-(n-1)v/2}\,\dint v
+ =\frac{2t}{n-1}.
+\]
+\end{proof}
+\subsection{An explicit scalar upper bound}
+The first-order contribution of the subtracted integral matters for the family of bounds below with a smaller threshold. Only in this lemma and that family, use
+\begin{equation}\label{eq:large-parameters}
+\begin{gathered}
+ L=\log n,\quad l=\log L,\quad x=L-3l,\quad t=n/x,\quad T_n=nL-nl,\\
+ W_n=T_n+(3l+1)n/L+(9l^2+1)n/L^2.
+\end{gathered}
+\end{equation}
+\begin{lemma}\label{lem:W}
+If $L\ge18$, choose $x,t$ as in \eqref{eq:large-parameters}. Then
+$\Fcal(A_n(t),B_n(t))\le W_n$. If $L\ge64$, then also
+\begin{equation}\label{eq:AB-bounds}
+ A_n(t)\le n/L^3,\qquad 8n<B_n(t)\le nL,\qquad 3L/4<x<L.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $a_0=x/2$, $H=(n-x)/2$, and $g=(1+x/n)/2$. The substitution
+$v=n/(2\rho)-x/2$ gives
+\[
+ I_n(t)=\int_1^t\ell_t(\rho)^{n-1}\frac{\dint\rho}{\rho}
+ =\int_0^H\frac{(1-v/n)^{n-1}}{v+a_0}\dint v,
+ \quad\ell_t(\rho)=1+1/(2t)-1/(2\rho).
+\]
+The density $q(v)=(1-v/n)^{n-1}$ on $[0,n]$ has mass $1$ and first moment $n/(n+1)<1$.
+The truncated mass is $m=1-g^n$, and the truncated first moment is $r<1$.
+Jensen's inequality for the strictly convex function $1/(v+a_0)$ gives
+$I_n>m^2/(a_0m+r)$.
+For $L\ge18$, we have $x\ge L/2\ge9$, $x+2\le L$, and $x\le n/2$, hence $g\le3/4$.
+If $n\ge16$, then $n(3/4)^n\le1$: check it at $16$ and note that the ratio of consecutive terms thereafter is less than $1$.
+It follows that $m\ge1-1/n$ and
+\[
+ I_n\ge\frac{2(1-2/n)}{x+2}.
+\]
+Using $-\log(1-v)\le v+v^2$ for $0\le v\le1/2$, together with $3l/L\le1/2$, gives
+\[
+ B_n\le T_n+3nl/L+9nl^2/L^2-n/L+1+2/L.
+\]
+Also $A_n\le e^x=n/L^3$ and $B_n\le1+n(L-\log x)\le nL$, so
+$2\sqrt{A_nB_n}\le2n/L$.
+From $n\ge L^5/120$ and $L\ge18$ we get $n/L^3>1+2/L$. Using $2/L^3\le1/L^2$ and
+combining the three terms gives $W_n$.
+
+For $L\ge64$, the inequality $3L/4<x<L$ follows at $64$ from $\log2<3/4$ and then from the increase of $L/4-3\log L$.
+Lemma~\ref{lem:integral-uniform} gives
+$B_n\ge n(L-\log L)-4n/L>8n$; the last inequality holds at $64$, and the lower bound divided by $n$ is increasing.
+The inequality $\log2<3/4$ follows from $e^{3/4}>1+3/4+(3/4)^2/2>2$.
+\end{proof}
+
+\subsection{Actual increments and a two-sided energy deficit}
+The corner bound has not yet used the eligibility conditions linking all earlier selected terms. We now encode them using one measure.
+In the normalization of Lemma~\ref{lem:load}, reflect coordinates so that the last center satisfies $0\le u_i<\alpha$.
+Continue to use $I_j$ for the actual increments before the corresponding rescaling.
+Use all earlier terms that are not captured by the last term and that contribute positively to $W(0)$ to define
+\begin{equation}\label{eq:mu}
+ \dint\mu_a(z)=\alpha^{-n}2^{-n}\sum_j r_j^{-n}
+                 \one_{I_j/(a+1)}(z)\dint z.
+\end{equation}
+The increments are those of the original selection history, so the total mass equals the sum of the original weights of those earlier terms.
+Let $m(z)=\max(1,\norm z_\infty)$ and set
+\begin{align}
+ H_a&=\{\norm z_\infty<t:\ \exists i,\ z_i\le\alpha-cm(z)\},\notag\\
+ \dint\lambda_a(z)&=\alpha^{-n}2^{-n}m(z)^{-n}\one_{H_a}(z)\dint z,\label{eq:lambda-a}\\
+ D&=\{\norm z_\infty<t:\ \exists i,\ z_i<1-\beta m(z)\},\quad \beta=1+1/t,\notag\\
+ \dint\lambda(z)&=2^{-n}m(z)^{-n}\one_D(z)\dint z.\label{eq:lambda}
+\end{align}
+\begin{lemma}\label{lem:actual}
+We have $\mu_a\le\lambda_a$ and $\lambda_a(\R^n)=\alpha^{-n}J_a(t)$. Moreover, for every Borel set $E\subset D$,
+\begin{equation}\label{eq:exact-scaling}
+ \lambda_a(E)=\alpha^{-n}\lambda(E).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Actual uncaptured increments satisfy $r_j\ge m(z)$ and $\norm{u-z}_\infty\ge cm(z)$.
+The positive displacement obeys $z_i-u_i\le m(z)<cm(z)$, so for at least one coordinate we must have
+$z_i\le u_i-cm(z)\le\alpha-cm(z)$.
+The increments are pairwise disjoint, giving the measure domination.
+The total mass is the corner-domain integral in \eqref{eq:Ja}.
+For $m\ge1$ we also have
+\[
+ \alpha-cm-(1-\beta m)=\frac{(\beta+1)m-1}{a+1}>0,
+\]
+Thus $D\subset H_a$, and \eqref{eq:exact-scaling} follows directly.
+\end{proof}
+
+\begin{lemma}[Two-sided energy deficit]\label{lem:energy}
+Let $\lambda_0$ be a finite positive measure, let $\mu\le\lambda_0$, and let $A,P$ be disjoint Borel sets.
+Let $0\le K\le1$ be a Borel kernel supported on $A\times P$.
+Suppose that for some $M>0$ its row and column integrals against $\lambda_0$ are both bounded by $M$, and that
+$\int K(w,z)\dint\mu(z)\le\tau$ for $\mu$-almost every $w\in A$. Then
+\begin{equation}\label{eq:energy-deficit}
+ (\lambda_0-\mu)(\R^n)\ge
+ \frac{\iint K(w,z)\dint\lambda_0(w)\dint\lambda_0(z)-\tau\lambda_0(A)}{M}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\sigma=\lambda_0-\mu$. By nonnegativity and Tonelli's theorem,
+$E_{\mu\mu}\le\tau\mu(A)\le\tau\lambda_0(A)$, while
+\[
+ E_{\lambda_0\lambda_0}-E_{\mu\mu}
+ =E_{\sigma|A,\lambda_0|P}+E_{\mu|A,\sigma|P}
+ \le M[\sigma(A)+\sigma(P)]\le M\sigma(\R^n).
+\]
+Here $E_{\nu\eta}=\iint K\dint\nu\dint\eta$.
+The last step counts the total deficit only once, because $A$ and $P$ are disjoint.
+\end{proof}
+\subsection{Fixed parameters, the full source band, and the capture kernel}\label{subsec:refined-parameters}
+Fix the following parameters:
+\begin{equation}\label{eq:refined-parameters}
+\begin{gathered}
+ L_0=2^{20},\quad d=3/10,\quad\sigma=7/100,\quad x=93L/100,\quad t=n/x,\\
+ \chi=7/200,\quad\varepsilon_0=2^{-24},\quad h=\varepsilon_0/(Ld),
+ \quad\zeta=n^{-3},\quad\beta=1+1/t,\quad\kappa=\beta-\zeta,\\
+ \theta=e^{-\chi x},\quad k=nh\theta,\quad e=1/1024,\quad\varepsilon_A=1/64,\\
+ q_{min}=31/40,\quad q_{max}=37/40,\quad
+ r_{\rm lo}=43/40+2^{-20},\quad r_{\rm hi}=49/40-2^{-20}.
+\end{gathered}
+\end{equation}
+The source radius is $\rho=tq$ with $q\in[q_{min},q_{max}]$, and the
+target radius satisfies $r\in[r_{\rm lo},r_{\rm hi}]$. A source and target
+are matched when $|q-(r-d)|<h$. Write $q_\pm=r-d\pm h$, and use the
+upper endpoint $q_b=q_+$ as the reference point. Define
+\[
+ R(q)=q+d-h,\quad\epsilon=\zeta t,\quad
+ a_0(q)=(1-\epsilon)q=(\kappa-1)\rho,\quad g=R-a_0=d-h+\zeta\rho.
+\]
+Thus $R(q_b)=r$ at the reference point.
+Section~\ref{subsec:finite-guards} verifies that the full matching
+interval lies in the source band and has length exactly $2h$, and that
+$R\ge10749/10000>1$, $\rho\ge4r$, $0<g\le d\le\min(1/3,R/2)$, and
+$\kappa>1$. These are the conditions used below on the enlarged
+local parameter range.
+
+We continue to use the corner measure \eqref{eq:lambda}. Define the
+full source band and its measure before restriction to the corner set by
+\[
+ \mathcal P_0=\{z:\norm z_\infty/t\in[q_{min},q_{max}]\},\qquad
+ \dint\lambda^0_{\rm source}(z)=2^{-n}\norm z_\infty^{-n}\one_{\mathcal P_0}(z)\dint z.
+\]
+At radius $\rho$, each source face with a coordinate of maximal
+absolute value has radial factor $\dint\rho/(2\rho)$, and the remaining
+coordinates are independent and uniform on $[-\rho,\rho]$.
+On all of $\mathcal P_0$ define
+\[
+ \ell_R(z_i)=\min\left(1,\frac{R+\kappa\rho-|z_i|}{2R}\right),\quad
+ G(z)=\prod_i\ell_R(z_i)>0,\quad b(z)=\min(1,\theta/G(z)),
+\]
+and extend $b$ by zero only outside $\mathcal P_0$.
+We first estimate the probability for the inverse weight on a full
+source face, then account for the loss from restricting to the corner
+set. In particular, we do not set $b$ to zero outside $D$ beforehand.
+\subsection{One-dimensional integrals and continuous matching on the enlarged parameter domain}\label{subsec:refined-local}
+\begin{lemma}\label{lem:inverse-local}
+Let $0<d\le1/3$ and $0<h\le d/8$, and fix $t>0$ and a target radius $r$.
+Set $q_b=r-d+h$ and $Q=[q_b-2h,q_b]$. On all of $Q$ define
+$R=q+d-h$, $\rho=tq$, $a_0=(1-\epsilon)q$, and $g=R-a_0$, where $0\le\epsilon\le d$.
+Suppose that $q\ge1/2$, $R\ge1$, $\rho\ge4r$, $a_0>0$, and $0<g\le\min(d,R/2)$.
+For $|w|\le r$, set
+\begin{equation}\label{eq:inverse-J}
+ J(w;q)=\frac1{2\rho}\int_{-\rho}^{\rho}
+ \frac{\one_{\{|z-w|<\rho+a_0\}}}{\ell_R(z)}\dint z,
+ \qquad\ell_R(z)=\min\left(1,\frac{R+\rho+a_0-|z|}{2R}\right).
+\end{equation}
+Define
+\[
+ \Psi(R,s)=-2R\log(1-s/(2R))-s
+ =\int_0^s\frac{u}{2R-u}\dint u,\quad0\le s\le g,
+ \quad m=(|w|-a_0)_+.
+\]
+Then the following identity holds:
+\begin{equation}\label{eq:exact-J}
+ J(w;q)=1+\frac{\Psi(R,g)+\Psi(R,(g-m)_+)-m}{2\rho}.
+\end{equation}
+Moreover, $J\ge1/2$, $|J-1|\le2d/\rho$, and $\log J$ is absolutely continuous on $Q$, with the following bound almost everywhere:
+\begin{equation}\label{eq:J-derivative}
+ |\partial_q\log J(w;q)|\le(64/\rho)[d^2+\one_{\{|w|>r-2d\}}].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $a_0>0$, the capture interval removes a segment of length $m$ from at most one end of the source interval.
+As $R\in[r-2h,r]$, we have $m\le g+2h\le5d/4$, so this segment does not reach the opposite source tail.
+On a full tail, the integral of the inverse weight in excess of one is $\Psi(R,g)$; on the remaining part of the truncated tail it is
+$\Psi(R,(g-m)_+)$. The total retained length is $2\rho-m$, giving \eqref{eq:exact-J}.
+The formula also covers $m>g$, when the removed segment extends into the central region.
+
+Put $u=s/(2R)\le1/6$. Direct differentiation or the power series with nonnegative coefficients gives
+\[
+ \Psi_s=\frac{s}{2R-s}\le d,\qquad
+ |\Psi_R|\le\frac{2u^2}{1-u}\le d^2,\qquad
+ 0\le\Psi\le\frac{s^2}{2(2R-s)}\le3d^2/10.
+\]
+Since $R'=1$ and $g'=\epsilon\le d$, we obtain $|\partial_q\Psi(R,g)|\le2d^2$.
+If $|w|\le r-2d$, then $a_0\ge r-2h-g>r-2d$, and hence $m=0$ throughout $Q$.
+Thus $J=1+\Psi(R,g)/\rho\ge1$, and its logarithmic derivative has magnitude at most $3d^2/\rho$.
+In the boundary strip, write $J=1+B/(2\rho)$, where $B=\Psi(R,g)+\Psi(R,(g-m)_+)-m$.
+When $m>0$, we have $(g-m)_+=(R-|w|)_+$, whose derivative is $0$ or $1$, and $-m'=1-\epsilon$.
+Consequently, almost everywhere,
+\[
+ |B'|\le1+d+3d^2\le5/3<2.
+\]
+The branch $m=0$ also satisfies $|B'|\le4d^2<2$.
+Moreover, $|B|/q\le(6/5)d^2+(5/2)d\le29/30<1$, and
+$J\ge1-m/(2\rho)\ge1-5d/32\ge91/96>1/2$.
+The logarithmic derivative in the boundary strip therefore has magnitude at most $3/\rho$, which suffices for \eqref{eq:J-derivative}.
+The same closed formula gives $|J-1|\le2d/\rho$.
+
+These functions are formed by continuously joining finitely many smooth branches whose one-sided derivatives have a common bound. They are therefore locally Lipschitz and absolutely continuous on the closed interval $Q$.
+The derivative may jump at $|w|=a_0(q)$, where capture begins; at $|w|=R$, the first derivatives agree because $\Psi_s(R,0)=0$.
+Thus the derivative is used almost everywhere, and it may be integrated across the joins.
+\end{proof}
+
+\begin{lemma}\label{lem:J-baseline}
+At the baseline $R=r$ only, if $W$ is uniform on $[-r,r]$, then
+\[
+ \mathbb EJ(W;q_b)=1,\quad
+ -6g^3/\rho_b^2\le\mathbb E\log J(W;q_b)\le0,\quad
+ \operatorname{Var}(\log J(W;q_b))\le12g^3/\rho_b^2,
+\]
+where $\rho_b=tq_b$. A fixed face coordinate satisfies $-g/\rho_b\le\log J(\pm r;q_b)\le0$.
+\end{lemma}
+\begin{proof}
+For a fixed source coordinate, the proportion of targets $W$ that are accepted is exactly $\ell_r$. Tonelli's theorem therefore gives the exact cancellation $\mathbb EJ=1$.
+On the central region $|W|\le r-g$, we have $|J-1|\le g^2/\rho_b$. The tails have probability $g/r\le2g$, and there $|J-1|\le g/\rho_b$.
+Hence $\mathbb E(J-1)^2\le(g^4+2g^3)/\rho_b^2\le3g^3/\rho_b^2$.
+Also, $g\le r/2$ and $\rho_b\ge4r$ imply $|J-1|\le1/8$.
+The logarithmic mean and variance estimates follow from $|\log J|\le2|J-1|$, $\log J\ge(J-1)-2(J-1)^2$, and Jensen's inequality.
+For a fixed face coordinate, the exact formula is $J(\pm r;q_b)=1+[\Psi(r,g)-g]/(2\rho_b)$.
+Since $0\le\Psi(r,g)\le g/2$, this gives the deterministic logarithmic bound.
+This proof uses only the enlarged local conditions above, not any result restricted to a smaller range of $d$.
+\end{proof}
+\subsection{Calibration of target-face probabilities and source-face counts}\label{subsec:refined-target}
+For a fixed target point $w$, set $r=\norm w_\infty$ and write
+\[
+ N_i(q)=1+\one_{\{|w_i|<a_0(q)\}},\quad T_N(q)=\sum_iN_i(q),
+ \qquad\ell_*(q)=1-g/(2R)=\frac{R+a_0(q)}{2R}.
+\]
+On each maximal face of the target cube, the fixed coordinate is $\pm r$, so its $N_i$ is exactly $1$.
+The indicators for the other coordinates are independent Bernoulli variables with parameter $a_0(q)/r$. Thus
+\[
+ E_\pm=n+(n-1)a_0(q_\pm)/r,\qquad
+ \operatorname{Var}T_N(q_\pm)\le n/4.
+\]
+Define the Borel good set $\mathcal A$ as the intersection of the target annulus and $D$, subject to the additional conditions
+\begin{equation}\label{eq:refined-target-events}
+ \left|\sum_i\log J(w_i;q_b)\right|\le1/256,\qquad
+ |T_N(q_-)-E_-|\le en/4,\qquad |T_N(q_+)-E_+|\le en/4.
+\end{equation}
+For $d=3/10$, the bound $K_w:=\#\{i:|w_i|>r-2d\}\le n\le4nd$ is automatic.
+Summing \eqref{eq:J-derivative} and integrating over an interval of length at most $2h$ gives, for every matching $q$,
+\[
+ \left|\sum_i\log J(w_i;q)-\sum_i\log J(w_i;q_b)\right|
+ \le1280Ldh=5/65536.
+\]
+Combining this with the baseline condition and using $e^{-z}\ge1-z$ and $e^z\le(1-z)^{-1}$ gives
+\begin{equation}\label{eq:refined-product}
+ P_0\le\prod_iJ(w_i;q)\le1/P_0,
+ \qquad P_0=1-(1/256+5/65536)=65275/65536.
+\end{equation}
+
+The source-face count $T_N(q)$ and the fixed-face factor $\ell_*(q)$ are both nondecreasing in $q$. The latter has derivative
+$(1-\epsilon)(d-h)/(2R^2)>0$.
+Using the lower bound for the count at $q_-$ and the upper bound for the denominator at $q_+$, we obtain
+\[
+ \frac{T_N(q)}{2n\ell_*(q)}\ge1-[2h+1/n+e/4].
+\]
+The term $1/n$ retains the correction from the mean over $n-1$ free coordinates.
+For the reverse pairing, use the exact identity
+\[
+ \frac{a_+}{r}-\frac{a_-}{r-2h}
+ =\frac{2h(1-\epsilon)(d-h)}{r(r-2h)}\le2hd,
+ \quad a_\pm=a_0(q_\pm),
+\]
+This gives the upper bound $1+2hd+e/4$.
+The condition $3h+1/n\le e/2$ therefore ensures that throughout the matching interval,
+\begin{equation}\label{eq:calibrated-count}
+ 1-e\le T_N(q)/(2n\ell_*(q))\le1+e.
+\end{equation}
+The two endpoint events for the same target thus control all intermediate radii.
+
+Let $N(L)=L^8/8!\le n$. The absolute mean and the variance of the baseline logarithmic sum are bounded by
+\begin{equation}\label{eq:refined-mean-var}
+ M_L=\frac{6d^3L^2}{q_{min}^2N(L)}+\frac{dL}{q_{min}N(L)},\qquad
+ V_L=\frac{12d^3L^2}{q_{min}^2N(L)}.
+\end{equation}
+If $M_L\le1/512$ and $V_L\le2^{-26}$, Chebyshev's inequality bounds the probability that the baseline condition fails by
+$2^{-26}/(1/512)^2=1/256=\varepsilon_A/4$.
+Each of the two count conditions fails with probability at most $4/(e^2N(L))$.
+The original corner capture is empty on each negative target face. On each positive target face, its proportion among the free coordinates is
+$\ell_t(r)^{n-1}\le(3/4)^{n-1}$.
+Here $t\ge4$ and $r<49/40$ ensure $\ell_t(r)<3/4$.
+For $n\ge75$, we have $(3/4)^{74}\le\varepsilon_A/4$.
+By the union bound, the total probability of the four bad events on each full target face is at most $\varepsilon_A$.
+It follows that
+\begin{equation}\label{eq:refined-mass}
+ \lambda(\mathcal A)\ge(1-\varepsilon_A)n\log(r_{\rm hi}/r_{\rm lo})\ge m_A n,
+\end{equation}
+where $z_A=(r_{\rm hi}-r_{\rm lo})/r_{\rm lo}\in(0,1)$ and
+\[
+ m_A=(1-\varepsilon_A)[z_A-z_A^2/2+z_A^3/3-z_A^4/4].
+\]
+The four-term alternating expansion bounds $\log(1+z_A)$ from below, so $m_A$ is an exact rational lower bound for the logarithmic mass.
+\subsection{The full kernel, inverse-weighted row coefficients, and pointwise column integrals}\label{subsec:refined-degrees}
+Let $\mathcal P=D\cap\mathcal P_0$. The final Borel kernel and its ambient degrees are
+\begin{gather*}
+ K(w,z)=\one_{\mathcal A}(w)\one_{\mathcal P}(z)
+ \one_{\{|\rho/t-(r-d)|<h\}}\one_{\{\norm{z-w}_\infty<\kappa\rho\}}b(z),\\
+ R_\lambda(w)=\int K(w,z)\dint\lambda(z),\qquad
+ C_\lambda(z)=\int K(w,z)\dint\lambda(w),
+\end{gather*}
+where $r=\norm w_\infty$ and $\rho=\norm z_\infty$.
+We have $0\le K\le1$ and $\mathcal A\cap\mathcal P=\varnothing$: the target radii are less than $2$, and the source radii are greater than $4$.
+For the weighted row over the full source, we first integrate over $\mathcal P_0$ with respect to $\lambda^0_{\rm source}$, then remove the corner contribution.
+
+The pointwise condition $2dL/[q_{min}N(L)]\le e$, together with the one-dimensional closed formula, gives
+$1-e\le J(w_i;q)\le1+e$ uniformly over all coordinates and matching radii.
+The full inverse-weighted shell coefficient is
+\[
+ U(w,\rho)=\frac{\prod_jJ(w_j;q)}{2\ell_*}
+                \sum_i\frac{N_i(q)}{J(w_i;q)}.
+\]
+The inverse factor from the fixed source-face coordinate remains in $\ell_*$.
+Combining \eqref{eq:refined-product} and \eqref{eq:calibrated-count} gives
+\begin{equation}\label{eq:refined-U}
+ U_{\rm lo}n\le U(w,\rho)\le U_{\rm hi}n,\qquad
+ U_{\rm lo}=\frac{P_0(1-e)}{1+e},\quad
+ U_{\rm hi}=\frac{1+e}{P_0(1-e)}.
+\end{equation}
+Calibrating the face count cancels the fixed-face factor while preserving the full row lower bound.
+
+Fix a source point and set $a_i=\kappa\rho-|z_i|>0$.
+At target radius $r$, the normalized intersection length is $\ell_i(r)=\min(1,(1+a_i/r)/2)$.
+If $a_i\ge r$, then $\ell_i=1$ and at most two target faces are captured.
+If $0<a_i<r$, then exactly one target face is captured and $\ell_i>1/2$.
+Thus the target-face count $\widetilde N_i$ always satisfies $\widetilde N_i/(2\ell_i)\le1$.
+The full target-shell coefficient is therefore at most $n\prod_i\ell_i(r)$.
+Each $\ell_i(r)$ is nonincreasing in $r$. Since $r\ge R$ and the logarithmic width of the matching target radii is at most $2h/R$, we have
+\begin{equation}\label{eq:refined-column}
+ C_{\rm raw}(z)\le(2nh/R)G(z),\qquad
+ C_\lambda(z)\le2k.
+\end{equation}
+Strict capture at the boundary can only reduce the face count. Restricting to the good target set or imposing the corner restriction can likewise only reduce the column integral.
+\subsection{Inverse probabilities on individual source faces and retention after truncation}\label{subsec:inverse-face}
+Write $\phi=-\log\ell_R$ and $Q_{\rm pin}=-\log\ell_*$.
+For a full free source coordinate the two tails together have density $\dint u/\rho$, where $0\le u\le g$ and $\ell_R=1-u/(2R)$.
+The substitution $v=-\log\ell_R$ gives the exact identity
+\begin{equation}\label{eq:phi-moments}
+ \mathbb E_{\rm full}(\phi/\ell_R)=RQ_{\rm pin}^2/\rho,\qquad
+ \mathbb E_{\rm full}(\phi^2/\ell_R)=2RQ_{\rm pin}^3/(3\rho).
+\end{equation}
+On a specified captured full source face, the free coordinates are conditionally independent with inverse capture density
+$\one_{\rm capture}/(\ell_RJ_i)$; the fixed coordinate contributes $Q_{\rm pin}$ and has variance zero.
+Discard the capture indicator by nonnegativity and apply $J_i\ge1-e$. For $V=-\log G$ this yields
+\begin{align}
+ \mathbb E(V\mid\text{face})&\le Q_{\rm pin}
+       +x\frac{R}{q(1-e)}Q_{\rm pin}^2,\notag\\
+ \operatorname{Var}(V\mid\text{face})&\le
+       x\frac{2R}{3q(1-e)}Q_{\rm pin}^3.\label{eq:per-face-moments}
+\end{align}
+All these means and variances are conditional on the given face.
+
+When $h\le1/10000$, we have $R\ge10749/10000$, $g\le3/10$, and $R/q\le43/31$, so
+\[
+ Q_{\rm pin}\le\log(3583/3083)\le Q:=u-u^2/2+u^3/3,
+ \qquad u=500/3083.
+\]
+Exact rational comparison gives
+\begin{equation}\label{eq:pin-rates}
+ Q<1/6,\qquad\frac{43Q^2}{31(1-e)}<4/125,\qquad
+ \frac{2}{3}\frac{43Q^3}{31(1-e)}<1/300.
+\end{equation}
+The conditional mean on every captured face is thus at most $Q+4x/125$, and its variance at most $x/300$.
+Since $x\ge1000$ and $Q/x\le1/2000$, the threshold $\chi x$ exceeds each face mean by at least
+$x[\chi-4/125-1/2000]=x/400$.
+Chebyshev's inequality on each face gives
+\begin{equation}\label{eq:retention}
+ \mathbb P(V>\chi x\mid\text{face})\le1600/(3x)\le e.
+\end{equation}
+Mixing over the source-face weights gives the same bound $e$.
+This estimate concerns the full inverse capture law, before conditioning on the corner or applying the source weight.
+On $G\ge\theta$ we have $b=\theta/G$, and everywhere $b\le\theta/G$.
+Thus the full weighted shell coefficient lies between $(1-e)U_{\rm lo}n\theta$ and $U_{\rm hi}n\theta$.
+The ordinary matching width is exactly $2h$, and its logarithmic width in the source variable belongs to $[2h/q_{max},2h/q_{min}]$.
+Before the corner restriction, the row bounds are therefore
+$(1-e)2U_{\rm lo}k/q_{max}$ and $2U_{\rm hi}k/q_{min}$.
+
+\subsection{The corner restriction, the selection threshold, and the exact deficit}\label{subsec:refined-budget}
+For $q\le37/40$ and $n\ge75$, the exponent for the original source corner satisfies
+\[
+ \frac{n-1}{2}(1/\rho-1/t)
+ =(1-1/n)x\frac{1-q}{2q}
+ \ge\frac{74}{75}x\frac3{74}=x/25.
+\]
+The full source band has mass $n\log(37/31)<nd$.
+Since $b\le1$, restricting to the corner loses at most this unweighted mass times $e^{-x/25}$ in each weighted row.
+Relative to $k$, the loss is bounded above by
+\begin{equation}\label{eq:cap-payment}
+ \mathrm{Cap}/k\le(d/h)e^{-x/200}\le e,
+\end{equation}
+Here the difference of the exponents is $1/25-\chi=1/200$.
+
+Define the exact budget
+\begin{equation}\label{eq:refined-budget}
+ M=21/8,\qquad b_*=(1-e)2U_{\rm lo}/q_{max}-2e,\qquad
+ \Gamma=m_A b_*/M,\qquad\gamma=(1-e)\Gamma.
+\end{equation}
+Exact rational checks give $b_*>0$, $2U_{\rm hi}/q_{min}<M$, and $0<\gamma<\Gamma<1$.
+This $\gamma$ is the exact value in Theorem~\ref{thm:explicit}.
+Choose $\tau=\sqrt{A_n(t)(B_n(t)-\gamma n)}$.
+Lemma~\ref{lem:integral-uniform} gives $\frac n2I_n(t)\le nt/(n-1)<4n/L$, so
+$B_n(t)>n(L-\log L-4/L)>8n$; the last step uses $\log L\le L/2$ and $4/L<1$ for $L\ge64$.
+On the other hand, $B_n(t)\le1+n\log t\le nL$ because $x\ge1000$.
+The square root is therefore positive.
+The bound $A_n(t)\le ne^{-\sigma L}$ now gives
+\begin{equation}\label{eq:tau-payment}
+ \tau/k\le(\sqrt L/h)e^{-49L/20000}\le e,
+\end{equation}
+since $\sigma/2-\chi(1-\sigma)=49/20000$.
+The next section verifies the two exponential tails separately.
+
+After the corner restriction, the ambient row is at least $[(1-e)2U_{\rm lo}/q_{max}-e]k$.
+After subtracting the selection threshold it is at least $b_*k$.
+The row upper bound is at most $2U_{\rm hi}k/q_{min}<Mk$, while the column upper bound is at most $2k<Mk$.
+Provided the same eligibility condition controls each actual target row, the energy lemma gives a deficit of at least
+\begin{equation}\label{eq:refined-deficit}
+ \frac{\lambda(\mathcal A)b_*k}{Mk}\ge\Gamma n>\gamma n.
+\end{equation}
+The budget accounts separately for the source corner loss, the actual threshold, and the remainder $e\Gamma n$.
+
+\subsection{All finite conditions and a common threshold}\label{subsec:finite-guards}
+We verify all preceding conditions simultaneously. Write $N=N(L)=L^8/8!$; then $n=e^L\ge N$.
+At $L=L_0$ exact rational arithmetic verifies
+\begin{equation}\label{eq:guard-bases}
+\begin{gathered}
+ N\ge75,\quad x\ge1000,\quad N/L\ge4,\quad q_{min}N/L\ge4r_{\rm hi},\\
+ h\le\min(2^{-20},d/8,1/10000),\qquad1/(xN^2)\le h/2,\\
+ 2dL/(q_{min}N)\le e,\quad M_L\le1/512,\quad V_L\le2^{-26},\\
+ 4/(e^2N)\le\varepsilon_A/4,\quad3h+1/N\le e/2,
+ \quad(3/4)^{74}\le\varepsilon_A/4,\\
+ 1600/(3x)\le e,\qquad Q/x\le1/2000.
+\end{gathered}
+\end{equation}
+The supplementary program records the inputs and outputs of each rational comparison.
+Their mathematical roles are as follows.
+The bound on $N/L$ gives $t=n/x\ge n/L\ge4$ and $\rho\ge4r_{\rm hi}>4$.
+Together with the trimming at the two endpoints, $h\le2^{-20}$ ensures that each $[q_-,q_+]$ lies in the source band and has width exactly $2h$.
+The bound $h\le1/10000$ gives $R\ge43/40-h\ge10749/10000$ over the full source band.
+Also $\epsilon=\zeta t=1/(xn^2)\le1/(xN^2)\le h/2$, so
+$0<g=d-h+\epsilon q\le d$, $\epsilon\le d$, $a_0>0$, $\kappa>1$, $\beta<2$.
+all local integrals, fixed face coordinates, and almost-everywhere derivative bounds are used in their actual domains.
+
+The remaining groups of conditions control the coordinatewise accuracy of $J$, the reference logarithmic event, the two endpoint counting events, the bad corner fraction on every signed target face,
+the uniform face-count calibration, and the inverse-probability retention on each source face.
+Each probability is computed on a full signed face before conditioning on the corner.
+
+For the two exponential tails, use the global Taylor bound $e^y\ge y^8/8!$:
+\begin{align}
+ (d/h)e^{-x/200}
+ &\le\frac{8!d^2}{\varepsilon_0(93/20000)^8L^7},\notag\\
+ (\sqrt L/h)e^{-49L/20000}
+ &\le\frac{8!d}{\varepsilon_0(49/20000)^8L^{13/2}}.
+ \label{eq:exponential-powers}
+\end{align}
+At $L_0$ both right-hand sides are at most $e$. Since $\sqrt{L_0}=2^{10}$, this base-point comparison is again rational.
+These bounds cover \eqref{eq:cap-payment} and \eqref{eq:tau-payment}, respectively.
+Every nonconstant upper envelope is a negative power or a sum of negative powers with positive coefficients: $M_L,V_L$ scale as $L^{-6},L^{-7}$, respectively,
+the counting probability as $L^{-8}$, the error in $J$ as $L^{-7}$, and the drift as $L^{-1},L^{-8}$.
+The ratio $[1/(xN^2)]/h$ decays as $L^{-16}$, while $N,N/L,x$ are increasing.
+Thus \eqref{eq:guard-bases} and \eqref{eq:exponential-powers} cover all of $[L_0,\infty)$.
+
+\subsection{Finite dilation parameters in the same history and transfer to the original operator}\label{subsec:actual-history}
+Take an original dilation parameter $\mathfrak a\ge8n^4$ and let
+$\alpha=\mathfrak a/(\mathfrak a+1)$, $c_{\rm cap}=(\mathfrak a\beta-1)/(\mathfrak a+1)$.
+At each point in the support of the load, use the original normalization and the same measure $\mu_{\mathfrak a}\le\lambda_{\mathfrak a}$ of actual uncaptured increments.
+Both supports lie in $D$, so $\lambda_{\mathfrak a}=\alpha^{-n}\lambda$ holds exactly on them, because
+\[
+ \alpha-c_{\rm cap}m-(1-\beta m)=[(\beta+1)m-1]/(\mathfrak a+1)>0.
+\]
+If an actual target increment point $w$ belongs to term $j$, the fact that it is uncaptured gives
+$c_{\rm cap}r_j\le\norm{u_*-w}_\infty<\alpha+r<3$.
+Here $\norm{u_*}_\infty<\alpha$, and $c_{\rm cap}>1$ because $t<n$ and $\mathfrak a>2t$.
+For an actual source point $z=y/(\mathfrak a+1)$, the support conditions $0\in\mathfrak a Q_i$ and $y\in I_i\subset Q_i$
+give $\norm z_\infty<r_i$, hence $r_i\ge m(z)\ge\rho>4$.
+The radius ordering places each source before the same target term.
+In addition,
+\begin{equation}\label{eq:guard}
+ \alpha\beta-\kappa-2/(\mathfrak a+1)
+ =n^{-3}-(\beta+2)/(\mathfrak a+1)>n^{-3}-4/(8n^4)>0.
+\end{equation}
+Thus capture at an increment point implies capture of the actual center:
+\[
+ \norm{v_i-v_j}_\infty<\norm{z-w}_\infty+(r_i+r_j)/(\mathfrak a+1)
+ <[\kappa+2/(\mathfrak a+1)]r_i<\alpha\beta r_i.
+\]
+Each partial increment contributes no more than its original weight. Since $b(z)\le1$, the single original eligibility inequality for this target bounds the weighted row by $\tau$.
+This eligibility inequality applies directly to the measure of actual increments.
+
+Write $c_{\mathfrak a}=\alpha^{-n}\ge1$. The ambient energy, degrees, and target mass scale respectively by
+$c_{\mathfrak a}^2,c_{\mathfrak a},c_{\mathfrak a}$.
+The energy lemma uses a single deficit measure and disjoint supports. Hence the deficit at finite parameter is at least
+\[
+ \frac{c_{\mathfrak a}^2E_{\lambda\lambda}-\tau c_{\mathfrak a}\lambda(\mathcal A)}
+      {c_{\mathfrak a}Mk}
+ \ge\frac{E_{\lambda\lambda}-\tau\lambda(\mathcal A)}{Mk}
+ \ge\Gamma n>\gamma n.
+\]
+The estimate is uniform over every original finite history and every $\mathfrak a\ge8n^4$.
+After adding the original capture allowance $\tau$ and the terminal term $\mathfrak a^{-n}$, the original finite covering and witness integrals give
+\[
+ C_n\le\left(1+\frac{(\beta+1/\mathfrak a)^n}{\tau}\right)
+ [\tau+\mathfrak a^{-n}+\alpha^{-n}J_{\mathfrak a}(t)-\gamma n].
+\]
+For fixed $n,t,\tau$, take $\mathfrak a\to\infty$ only in the numerical bound already proved. This gives $C_n\le\Phi$.
+The construction retains an actual positive witnessing radius for each point of the original strict level set, a finite cover of each compact subset by smaller cubes, and the selected dilated witnesses.
+Inner regularity of Lebesgue measure extends the conclusion to the entire level set, for general $L^1$ inputs and all positive common radii.
+The finite covering argument thus accommodates every positive witnessing radius.
+
+\subsection{The full scalar cost}\label{subsec:complete-scalar}
+By $-\log(1-\sigma)\le\sigma/(1-\sigma)=7/93$, we have $B_n(t)\le T_n+(7/93)n+1$. Also $A_n(t)\le ne^{-\sigma L}$ and $\sigma/2=\chi$.
+Therefore
+\begin{equation}\label{eq:complete-scalar}
+ \frac{\Phi-T_n}{n}\le-\gamma+7/93+e^{-\sigma L}
+       +2\sqrt L e^{-\chi L}+e^{-L}.
+\end{equation}
+Define a power upper bound valid throughout the domain:
+\[
+ P(L)=\frac{8!}{(\sigma L)^8}
+       +\frac{2\sqrt L\,8!}{(\chi L)^8}+\frac{8!}{L^8}.
+\]
+Its three terms decrease as $L^{-8},L^{-15/2},L^{-8}$, respectively, and their exact values at $L_0$ satisfy
+\begin{equation}\label{eq:scalar-slack}
+ P(L_0)<\gamma-7/93-1/40
+ =\frac{3593475707213855800847480839340601290687}
+ {764281719784595327319928601545123005726720}.
+\end{equation}
+Thus \eqref{eq:complete-scalar} is strictly less than $-1/40$ throughout $L\ge L_0$, proving Theorem~\ref{thm:explicit}.
+The final constant accounts for the parameter cost, $A_n$, and the full positive square-root cross term.
+\subsection{Multiplicative matching, radial weights, and the relative local domain}\label{subsec:relative-parameters}
+The earlier explicit construction discarded the capture indicator when bounding the mean on each source face.
+We now retain a first-moment integral profile on the full target face and transfer that same target profile to each source face.
+A bounded target radial weight complements the source weight and directly calibrates the radial row and column integrals.
+We reset the local notation and fix
+\begin{equation}\label{eq:profile-tuple}
+\begin{gathered}
+ s=3/2,\quad q_{\min}=2/3,\quad q_{\max}=917/1000,\quad
+ \delta=2^{-30},\quad r_{\rm lo}=1+\delta,\quad r_{\rm hi}=2751/2000-\delta,\\
+ \sigma=83/1000,\quad\chi=9/200,\quad x=(1-\sigma)L,\quad t=n/x,\\
+ \zeta=n^{-3},\quad\epsilon=\zeta t,\quad\beta=1+1/t,\quad\kappa=\beta-\zeta,\\
+ h=2^{-80}/L,\quad\theta=e^{-\chi x},\quad k=nh\theta/r_{\rm hi},\quad
+ e=2^{-20},\quad\varepsilon_{\rm Ret}=1/4096,\quad\varepsilon_A=1/65536.
+\end{gathered}
+\end{equation}
+The coordinatewise error, endpoint counts, source corner loss, actual threshold, deficit margin, and error in the relative radial width are all controlled using $e$.
+Set
+\begin{equation}\label{eq:profile-budget}
+\begin{gathered}
+ P_0=1-e-2^{-60},\quad U_{\rm lo}=P_0(1-e)/(1+e),\quad
+ U_{\rm hi}=(1+e)/[P_0(1-e)],\\
+ M=2(1+e)U_{\rm hi},\quad
+ b_*=2(1-\varepsilon_{\rm Ret})(1-e)U_{\rm lo}-2e,\\
+ m_0=637/2000,\quad\Gamma_0=m_0b_*/M,\qquad\gamma_0=317/1000.
+\end{gathered}
+\end{equation}
+Exact rational comparisons give $M>2$, $b_*>0$, and
+$0<\gamma_0<(1-e)\Gamma_0<\Gamma_0<1$.
+The mass lower bound also follows from a finite rational expression. For
+$u_A=(r_{\rm hi}-r_{\rm lo})/(r_{\rm hi}+r_{\rm lo})$, the positive logarithmic series gives
+\begin{equation}\label{eq:profile-mass-certificate}
+ (1-\varepsilon_A)\log(r_{\rm hi}/r_{\rm lo})
+ >(1-\varepsilon_A)2\sum_{j=0}^{3}\frac{u_A^{2j+1}}{2j+1}>m_0.
+\end{equation}
+The second strict inequality is a finite comparison between the specified rational numbers.
+
+Continue to use the corner measure $\lambda$. The full target shell is $\mathcal A_0=\{w:r=\norm w_\infty\in[r_{\rm lo},r_{\rm hi}]\}$,
+and the full source band is $\mathcal P_0=\{z:q=\norm z_\infty/t\in[q_{\min},q_{\max}]\}$, with $\mathcal P=D\cap\mathcal P_0$.
+Matching now means $|r-sq|<h$. On the entire full source band, define
+\[
+ \rho=tq,\quad R=sq-h,\quad a_0=(1-\epsilon)q,
+ \quad g=R-a_0=(s-1+\epsilon)q-h,
+\]
+\[
+ \ell_R(z_i)=\min\left(1,\frac{R+\kappa\rho-|z_i|}{2R}\right),\quad
+ G(z)=\prod_i\ell_R(z_i),\qquad b(z)=\min(1,\theta/G(z)).
+\]
+The finite conditions below ensure $R,a_0>0$ throughout the band, and hence $G>0$. Extend $b$ by zero only outside the full band.
+The target weight is $a_{\rm rad}(w)=r/r_{\rm hi}$ for $w\in\mathcal A_0$ and zero off the shell. Both weights thus lie in $[0,1]$.
+For each target radius the full matching interval and the reference point are
+\[
+ q_-=(r-h)/s,\quad q_+=(r+h)/s,\quad q_b=q_+.
+\]
+When $h<\delta/2$, this interval lies in the source band and $R(q_b)=r$.
+A source is active if it matches any target. Such a source satisfies $R>r_{\rm lo}-2h>1$.
+An unmatched source may have $R<1$, but its final column is zero and it is not used in the local lemma below.
+
+For all active matches require
+\begin{equation}\label{eq:relative-guards}
+ h<\min(\delta/2,1/1000),\quad\epsilon q_{\max}\le2h/3,
+ \quad\rho\ge4r_{\rm hi},\quad\kappa>1,\quad\beta<2.
+\end{equation}
+Then $R\in[r-2h,r]$, $q\ge2/3$, $1<R\le r<3/2$, and $a_0>0$. More precisely,
+\[
+ g-R/3=\epsilon q-2h/3\le0,\qquad0<g\le R/3.
+\]
+This is a relative gap condition and permits $g>1/3$. We use the proof on the relative domain below.
+The two sets of points are disjoint: the target radius is less than $3/2$, whereas the source radius exceeds $4$. Both sets lie within radius $t$.
+
+\subsection{One-dimensional normalization and reference moments in the relative domain}\label{subsec:relative-J}
+On the above domain, for $|v|\le r$ define
+\[
+ J(v;q)=\frac1{2\rho}\int_{-\rho}^{\rho}
+ \frac{\one_{\{|z-v|<\kappa\rho\}}}{\ell_R(z)}\dint z.
+\]
+Continue to use $\Psi(R,u)=-2R\log(1-u/(2R))-u$ and let
+$m=(|v|-a_0)_+$, $u_0=(g-m)_+$.
+The ordinary length removed from one end of the source interval is $m$. The integrated excess of the inverse weight on the intact tail is $\Psi(R,g)$,
+and the excess remaining at the cut end is $\Psi(R,u_0)$. Therefore
+\begin{equation}\label{eq:relative-J-closed}
+ J=1+[\Psi(R,g)+\Psi(R,u_0)-m]/(2\rho).
+\end{equation}
+Here $m\le g+2h$. The formula includes the case $m>g$, in which the cut enters the central region.
+For $u\le g\le R/3$, the positive series or direct differentiation gives
+\[
+ 0\le\Psi_u\le1/5,\quad|\Psi_R|\le1/15,\quad0\le\Psi\le R/30.
+\]
+Now $R'=3/2$ and $g'=1/2+\epsilon<1$.
+Writing $B=\Psi(R,g)+\Psi(R,u_0)-m$, we obtain $|B'|\le17/10$ almost everywhere:
+if $m=0$, the two terms coincide; if $m>0$, then $u_0=(R-|v|)_+$ has derivative $0$ or $3/2$, while $-m'=1-\epsilon\le1$.
+Also
+\[
+ |B|/q\le R/(15q)+R/(3q)+2h/q\le3/5+3h<1,
+ \quad J\ge1-m/(2\rho)>1/2.
+\]
+Using $\rho'=\rho/q$, we find
+\begin{equation}\label{eq:relative-J-derivative}
+ |\partial_q\log J|<3/\rho\le256/\rho,\qquad
+ |J-1|\le\max\{\Psi(R,g),m/2\}/\rho
+ \le(r/6+h)/\rho<1/(3\rho).
+\end{equation}
+The finitely many smooth branches meet continuously and have a common derivative bound, giving absolute continuity on the closed matching interval.
+The derivative generally jumps at the onset of capture. It is understood almost everywhere and can be integrated over the entire matching interval.
+The estimate is uniform on the relative domain above.
+
+Only at the reference point $R=r$, let $W$ be uniform on $[-r,r]$.
+The probability that a fixed source coordinate is captured by the target is $\ell_r$, so Fubini's theorem gives $\mathbb EJ=1$.
+To prove the moment bounds on this relative domain, set $T=(|W|-(r-g))_+$ and write
+\[
+ J-1=[\Psi(r,g)-A(T)/2]/\rho_b,\quad
+ A(T)=T+\Psi(r,g)-\Psi(r,g-T).
+\]
+We have $\Psi(r,g)\le g^2/(3r)$, $0\le A(T)\le4T/3$, and $\mathbb ET^2=g^3/(3r)$, so
+\[
+ \mathbb E(J-1)^2\le11g^3/(27r\rho_b^2)\le3g^3/\rho_b^2.
+\]
+Moreover $|J-1|\le g/\rho_b\le1/8$. Elementary logarithmic bounds and Jensen's inequality give
+\begin{equation}\label{eq:relative-baseline}
+ -6g^3/\rho_b^2\le\mathbb E\log J\le0,\qquad
+ \operatorname{Var}(\log J)\le12g^3/\rho_b^2.
+\end{equation}
+The fixed target-face coordinate contributes the deterministic term $\log J(\pm r;q_b)\in[-g/\rho_b,0]$.
+The proof uses $r\ge1$, $g\le r/2$, and $\rho_b\ge4r$.
+\subsection{Closed form, target mean, and continuous matching for the first profile}\label{subsec:profile-local}
+Define the following nonnegative profile:
+\[
+ J_\phi(v;q)=\frac1{2\rho}\int_{-\rho}^{\rho}
+ \one_{\{|z-v|<\kappa\rho\}}
+ \frac{-\log\ell_R(z)}{\ell_R(z)}\dint z.
+\]
+Put $Q(R,u)=-\log(1-u/(2R))$ and $H(R,u)=R Q(R,u)^2$.
+A change of variables gives
+$\int_0^u Q(R,v)/[1-v/(2R)]\dint v=H(R,u)$, so
+\begin{equation}\label{eq:Jphi-closed}
+ J_\phi(v;q)=[H(R,g)+H(R,u_0)]/(2\rho).
+\end{equation}
+When $m>g$, the additional central region removed from the integral has
+$\log\ell_R=0$ and contributes nothing to the profile.
+On $u\le R/3$, we have $Q\le\log(6/5)<1/5$ and
+$H\le R/25$, $H_u\le6/25$, and $|H_R|\le3/25$.
+With $R'=3/2$, $g'<1$, and the respective branches of $u_0'$, the
+absolute derivative of each of the two $H$ terms is at most $27/50$.
+The derivative of $\rho^{-1}$ also contributes. Since $2R/(25q)<3/25$,
+we obtain the bounds
+\begin{equation}\label{eq:Jphi-derivative}
+ 0\le J_\phi\le1/\rho,\qquad|\partial_qJ_\phi|\le8/\rho.
+\end{equation}
+The branches are continuous with bounded one-sided derivatives, so the
+profile is absolutely continuous and can be integrated across the onset of
+capture.
+
+We use the target mean only at the reference point $R=r$.
+For a fixed source coordinate $z$, the probability of capture by the
+uniform target coordinate $W$ is exactly $\ell_r(z)$.
+Fubini's theorem cancels the inverse factor and gives
+\begin{equation}\label{eq:profile-Fubini}
+ \mathbb E_WJ_\phi(W;q_b)=\mathbb E_Z[-\log\ell_r(Z)]
+ =\frac{2r}{\rho_b}[1-a+a\log a],\qquad a=\ell_*\ge5/6.
+\end{equation}
+The expectations are taken over the full target coordinate $W$ and the
+full source coordinate $Z$, respectively.
+The derivative of the bracketed expression with respect to $a$ is
+$\log a<0$. Since $r/q_b=s-h/q_b\le s$, it follows that
+\[
+ n\mathbb E_WJ_\phi\le\mu_0x,\qquad
+ \mu_0=\tfrac12-\tfrac52\log(6/5)<221/5000.
+\]
+The coefficient of the logarithm is negative, so a lower bound is needed.
+The six-term alternating sum at $1/5$ gives
+$2279/12500<\log(6/5)$, with
+$\frac12-\frac52(2279/12500)=221/5000$ exactly.
+\subsection{Five events on full target faces and the negative fixed-face derivative}\label{subsec:profile-targets}
+On each full target face, the other $n-1$ coordinates are independently uniform on $[-r,r]$.
+Set
+\[
+ M_n=6(1/2)^3L^2/(q_{\min}^2n)+(1/2)L/(q_{\min}n),\qquad
+ V_n=12(1/2)^3L^2/(q_{\min}^2n).
+\]
+Since $g<1/2$, these bound the absolute mean and variance, respectively, of the logarithmic sum at the base point.
+Let $\mathcal A$ consist of the points of $\mathcal A_0$ satisfying the following five conditions:
+\begin{gather}
+ \left|\sum_i\log J(w_i;q_b)\right|\le e,\notag\\
+ |T_N(q_-)-E_-|\le en/4,\qquad |T_N(q_+)-E_+|\le en/4,\notag\\
+ w\in D,\qquad\sum_iJ_\phi(w_i;q_b)\le(221/5000+1/100000)x,
+ \label{eq:profile-target-events}
+\end{gather}
+Here $N_i=1+\one_{\{|w_i|<a_0(q)\}}$, $T_N=\sum_iN_i$, and
+$E_\pm=n+(n-1)a_0(q_\pm)/r$.
+When $M_n\le e/2$, the probability of the first bad event is at most $4V_n/e^2\to0$.
+The probability of each of the two bad count events is at most $4/(e^2n)$.
+The target corner complement has probability at most $(3/4)^{n-1}$ on each positive face and is empty on negative faces, provided $1/r_{\rm hi}-1/t>1/2$. We verify this condition uniformly below.
+
+For the last event, the fixed target coordinate contributes at most $1/\rho_b$ and has zero variance.
+The sum over the free coordinates has mean at most $\mu_0x$ and variance at most $n/\rho_b^2$.
+When $1/(nq_{\min})\le1/200000$, the contribution from the fixed coordinate is at most $x/200000$.
+Thus the threshold exceeds the mean by at least $x/200000$, so Chebyshev's inequality bounds the probability of this bad event by
+\[
+ \frac{40000000000}{nq_{\min}^2}\longrightarrow0.
+\]
+If each of the five bad events has probability at most $\varepsilon_A/5$, the union bound and \eqref{eq:profile-mass-certificate} give
+\begin{equation}\label{eq:profile-good-mass}
+ \lambda(\mathcal A)\ge(1-\varepsilon_A)n\log(r_{\rm hi}/r_{\rm lo})>m_0n.
+\end{equation}
+These probabilities are computed in the reference distribution on full target faces. We do not assume that actual increments have this distribution.
+
+The count $T_N(q)$ is nondecreasing, while the fixed-source-face factor now has a negative derivative:
+\[
+ \ell_*=(1+a_0/R)/2,\qquad
+ \ell_*'=-(1-\epsilon)h/(2R^2)<0.
+\]
+Hence $T_N/(2n\ell_*)$ is nondecreasing.
+At $q_-$, its mean falls short of $1$ by
+\[
+ \frac{2ha_-/(r(r-2h))+a_-/(nr)}{1+a_-/(r-2h)}\le2h+1/n,
+ \quad a_-=(1-\epsilon)q_-.
+\]
+At $q_+$, the mean ratio is at most $1$. At either endpoint, count fluctuations affect the ratio by at most $e/4$.
+As long as $2h+1/n\le3e/4$, we obtain $1-e\le T_N/(2n\ell_*)\le1+e$ throughout the matching interval.
+The negative derivative is what determines which endpoint provides each bound.
+
+By \eqref{eq:relative-J-derivative}, $n/\rho\le3L/2$, and the interval width $2h/s$,
+$|\sum_i\log J_i(q)-\sum_i\log J_i(q_b)|\le512Lh=2^{-71}<2^{-60}$.
+Therefore $P_0\le\prod_iJ_i(q)\le1/P_0$.
+We also have the pointwise estimate $|J_i-1|<1/(3\rho)$. If $1/(3tq_{\min})\le e$, then $J_i\in[1-e,1+e]$ for every coordinate and every matching parameter.
+Similarly, \eqref{eq:Jphi-derivative} gives a deterministic bound on the change in the profile:
+\[
+ \left|\sum_iJ_\phi(w_i;q)-\sum_iJ_\phi(w_i;q_b)\right|\le16xh.
+\]
+If $16h\le1/100000$, then at any given good target we have, uniformly for every matching $q$,
+\begin{equation}\label{eq:whole-target-profile}
+ \sum_iJ_\phi(w_i;q)\le(2211/50000)x.
+\end{equation}
+
+\subsection{The target profile bounds the mean on each source face}\label{subsec:profile-source}
+The exact coefficient for full source faces weighted by inverse capture is still
+\[
+ U=\frac{\prod_iJ_i}{2\ell_*}\sum_i\frac{N_i}{J_i},\qquad
+ U_{\rm lo}n\le U\le U_{\rm hi}n.
+\]
+Fix a good target and a captured full source face $i$.
+The remaining free coordinates are independent under the inverse-capture law, with densities $\one_{\rm capture}/(\ell_RJ_l)$.
+The fixed source coordinate contributes the deterministic quantity $Q_{\rm pin}=-\log\ell_*\le\log(6/5)$.
+The mean of $-\log\ell_R$ in a free coordinate is exactly $J_\phi(w_l;q)/J_l$. Thus
+\begin{equation}\label{eq:profile-source-mean}
+ \mathbb E(V\mid\text{face }i)=Q_{\rm pin}+\sum_{l\ne i}J_\phi(w_l;q)/J_l
+ \le Q_{\rm pin}+\frac{2211}{50000(1-e)}x
+ <Q_{\rm pin}+(223/5000)x.
+\end{equation}
+Since the profiles are nonnegative, the same full target profile bounds the mean for every choice of fixed coordinate $i$.
+The capture indicator is retained when computing the mean.
+
+We use nonnegativity to drop the capture indicator only when bounding the second moment.
+For a free coordinate on the full source face, integration over its two tails still gives $\mathbb E_{\rm full}(\phi^2/\ell_R)=2RQ_{\rm pin}^3/(3\rho)$.
+The five-term odd partial sum of the alternating series gives
+$Q_{\rm pin}\le\log(6/5)<Q_5=34187/187500<1/5$.
+Since $R/q\le s$, independence within the fixed face and $J_l\ge1-e$ give
+\[
+ \operatorname{Var}(V\mid\text{face }i)
+ \le x\frac{2sQ_5^3}{3(1-e)}<x/150.
+\]
+When $Q_5/x\le1/5000$, the exact gap
+$\chi-223/5000-1/5000=1/5000$ gives the following Chebyshev bound on each face:
+\[
+ \mathbb P(V>\chi x\mid\text{face }i)\le5000^2/(150x).
+\]
+Require this uniform upper bound to be at most $\varepsilon_{\rm Ret}$, then average the face probabilities.
+This face-by-face calculation allows the means to differ; the uniform probability bound is preserved under the mixture.
+All probabilities are computed before removing the source corner or applying the source weight.
+On the retained event $G\ge\theta$, $b=\theta/G$, and everywhere $b\le\theta/G$.
+Thus the weighted shell coefficient on the full source lies between $(1-\varepsilon_{\rm Ret})\theta U_{\rm lo}n$ and $\theta U_{\rm hi}n$.
+\subsection{Complete row and column bounds after radial calibration and two deductions}\label{subsec:profile-degrees}
+Use the following single Borel kernel:
+\begin{gather*}
+ K(w,z)=\one_{\mathcal A}(w)\one_{\mathcal P}(z)
+ \one_{\{|r-sq|<h\}}\one_{\{\norm{z-w}_\infty<\kappa\rho\}}
+ a_{\rm rad}(w)b(z),\\
+ r=\norm w_\infty,\qquad\rho=\norm z_\infty,\qquad q=\rho/t.
+\end{gather*}
+Its rows and columns are both integrated against $\lambda$ and are denoted by $R_\lambda,C_\lambda$. The supports on the two sides are disjoint and $0\le K\le1$.
+At a fixed target radius $r$, the source interval has exact logarithmic width $\log[(r+h)/(r-h)]$, with the factor $s$ cancelling.
+For $u=h/r$, the positive series gives
+\[
+ 1\le\frac{\log[(1+u)/(1-u)]}{2u}\le\frac1{1-u^2}.
+\]
+Provided that $[1-(h/r_{\rm lo})^2]^{-1}\le1+e$, multiplying by $r/r_{\rm hi}$ puts the complete width in
+$[(1-e)2h/r_{\rm hi},(1+e)2h/r_{\rm hi}]$.
+Thus the weighted row before the source corner restriction lies in
+$[2(1-\varepsilon_{\rm Ret})(1-e)U_{\rm lo}k,Mk]$.
+
+Fix an active source. Let $\ell_i(r)$ be its capture fraction in target coordinate $i$, and let $T_i(r)$ count its captured endpoints there.
+The same pointwise coupling as above gives $T_i/(2\ell_i)\le1$, so the full target-shell coefficient is at most
+$n\prod_i\ell_i(r)\le nG(z)$. The last inequality follows because the intersection fraction is nonincreasing for $r\ge R$.
+Here the target radial weight cancels the Jacobian exactly:
+$(\dint r/r)a_{\rm rad}=\dint r/r_{\rm hi}$.
+The ordinary width of the matching target interval is at most $2h$. Thus the complete column is at most $2nhG/r_{\rm hi}$, and after applying the source weight,
+\[
+ C_\lambda(z)\le2nh\theta/r_{\rm hi}=2k<Mk.
+\]
+An unmatched source has zero column. The restriction to good targets and the corner restriction can only decrease the column.
+
+The full source mass is at most $C_{\rm src}n$, where
+$C_{\rm src}=(q_{\max}-q_{\min})/q_{\min}=751/2000$.
+Set $\eta=(1-q_{\max})/(2q_{\max})=83/1834$.
+Using the same free-coordinate fraction as in the original corner calculation, the mass of the source corner complement is at most
+$C_{\rm src}n\exp[-(1-1/n)\eta x]$.
+Both weights are at most $1$. Thus for each target row the deletion loss satisfies
+\[
+ \mathrm{Cap}/k\le(C_{\rm src}r_{\rm hi}/h)
+ e^{-[(1-1/n)\eta-\chi]x}\to0,\qquad\eta-\chi=47/183400>0.
+\]
+Here the normalization of $k$ includes $r_{\rm hi}$.
+Use the same original eligibility threshold $\tau=\sqrt{A_n(t)(B_n(t)-\gamma_0n)}$.
+Section~\ref{subsec:profile-threshold} verifies uniformly that $B_n(t)>8n$ and $B_n(t)\le nL$. The square root is therefore positive, and
+\[
+ \tau/k\le(r_{\rm hi}\sqrt L/h)e^{-47L/200000}\to0,
+ \quad\sigma/2-\chi(1-\sigma)=47/200000>0.
+\]
+After subtracting $\mathrm{Cap}\le ek$ and $\tau\le ek$, the ambient row surplus is at least $b_*k$, and both degrees are at most $Mk$.
+By \eqref{eq:profile-good-mass}, the two-sided energy deficit is at least $\Gamma_0n>\gamma_0n$.
+\subsection{The same selection history and common conditions}\label{subsec:relative-finish}
+The estimates must still respect the eligibility condition for an actual row.
+Fix any dilation parameter $\mathfrak a\ge8n^4$ in the original algorithm,
+normalize and reflect using the same point in the support of the load, and
+write $\alpha=\mathfrak a/(\mathfrak a+1)$.
+After restriction to $D$, the actual uncaptured measure and its envelope
+satisfy $\mu_{\mathfrak a}\le\lambda_{\mathfrak a}=\alpha^{-n}\lambda$.
+The full finite corner deficit is at least the missing mass on this
+restriction. Actual target increments come from cubes of radius less than
+$3$, while actual source increments come from cubes of radius at least
+$\rho>4$, so each source precedes the same target. The exact displacement
+margin
+\[
+ \alpha\beta-\kappa-2/(\mathfrak a+1)
+ =n^{-3}-(\beta+2)/(\mathfrak a+1)>0
+\]
+ensures that pointwise capture by the kernel implies capture of the center
+in the original eligibility test. For each source we integrate only over
+the included part of its actual increment. Both weights are at most $1$,
+so the actual weighted row is at most $a_{\rm rad}(w)\tau\le\tau$.
+The original eligibility condition gives this row bound directly for
+$\mu_{\mathfrak a}$.
+
+Write $c_{\mathfrak a}=\alpha^{-n}\ge1$.
+The energy identity still uses a single missing measure and disjoint
+supports. The energy, degree, and target mass scale by
+$c_{\mathfrak a}^2,c_{\mathfrak a},c_{\mathfrak a}$, respectively,
+so the deficit for the finite dilation is at least
+\[
+ \frac{c_{\mathfrak a}^2E-\tau c_{\mathfrak a}\lambda(\mathcal A)}{c_{\mathfrak a}Mk}
+ \ge\frac{E-\tau\lambda(\mathcal A)}{Mk}\ge\Gamma_0n>\gamma_0n.
+\]
+Retaining the original covering factor, the captured contribution,
+and the last cube's own weight gives
+\[
+ C_n\le\left(1+\frac{(\beta+1/\mathfrak a)^n}{\tau}\right)
+ [\tau+\mathfrak a^{-n}+\alpha^{-n}J_{\mathfrak a}(t)-\gamma_0n].
+\]
+For fixed $n,t,\tau$, take $\mathfrak a\to\infty$ only in the uniform
+numerical bounds to obtain $C_n\le\Phi_{\rm p}$.
+The argument uses the same positive witness radii for the strict
+level set, finite coverings of compact subsets, and the corresponding
+dilated witness cubes. Inner regularity yields the result for arbitrary
+$L^1$ inputs and all positive common radii.
+
+To give a single explicit starting point, in addition to the fixed
+rational comparisons it is sufficient to check the following conditions:
+\begin{equation}\label{eq:profile-eventual-guards}
+\begin{gathered}
+ L\ge64,\ n\ge75,\ t\ge8,\ tq_{\min}\ge4r_{\rm hi},\\
+ h<\min(\delta/2,1/1000),\quad\epsilon q_{\max}\le2h/3,\quad
+ 1/(3tq_{\min})\le e,\quad2h+1/n\le3e/4,\\
+ M_n\le e/2,\quad4V_n/e^2\le\varepsilon_A/5,\quad
+ 4/(e^2n)\le\varepsilon_A/5,\quad(3/4)^{n-1}\le\varepsilon_A/5,\\
+ 1/(nq_{\min})\le1/200000,\quad
+ 40000000000/(nq_{\min}^2)\le\varepsilon_A/5,\quad16h\le1/100000,\\
+ Q_5/x\le1/5000,\quad5000^2/(150x)\le\varepsilon_{\rm Ret},\quad
+ [1-(h/r_{\rm lo})^2]^{-1}\le1+e,\\
+ \eta/n\le(\eta-\chi)/2,\quad
+ (C_{\rm src}r_{\rm hi}/h)e^{-(\eta-\chi)x/2}\le e,\\
+ (r_{\rm hi}\sqrt L/h)e^{-47L/200000}\le e.
+\end{gathered}
+\end{equation}
+\subsection{An explicit threshold for all conditions}\label{subsec:profile-threshold}
+We now quantify \eqref{eq:profile-eventual-guards} using
+\[
+ L_1=2^{30},\qquad N(L)=L^8/8!\le n=e^L.
+\]
+We may also use $n\ge L^2/2$. At $L=L_1$, the following finite rational
+comparisons hold:
+\begin{equation}\label{eq:profile-threshold-base}
+\begin{gathered}
+ N\ge400,\quad N/L>16,\quad q_{\min}N/L>4r_{\rm hi},\\
+ h<\min(\delta/2,1/1000),\quad1/(xN^2)<1/2,
+ \quad q_{\max}/(xN^2)<2h/3,\\
+ L/(3q_{\min}N)<e,\quad2h+1/N<3e/4,\quad
+ 1/r_{\rm hi}-L/N>1/2,\\
+ \widehat M<e/2,\quad4\widehat V/e^2<\varepsilon_A/8,
+ \quad4/(e^2N)<\varepsilon_A/8,\\
+ (3/4)^{64}<\varepsilon_A/8,\quad Nq_{\min}\ge200000,
+ \quad90000000000/N<\varepsilon_A/8,\\
+ h<1/1600000,\quad x\ge1000,\quad5000^2/(150x)<\varepsilon_{\rm Ret},\\
+ [1-(h/r_{\rm lo})^2]^{-1}<1+e,\quad
+ \eta/400<(\eta-\chi)/2,
+\end{gathered}
+\end{equation}
+where
+\[
+ \widehat M=8!\left[\frac{6(1/2)^3}{q_{\min}^2L^6}
+ +\frac{1/2}{q_{\min}L^7}\right],\qquad
+ \widehat V=\frac{12(1/2)^3\,8!}{q_{\min}^2L^6}
+\]
+bound $M_n,V_n$ from above, respectively. The inputs to these comparisons
+are exactly the displayed rational numbers.
+The quantities $N,N/L,x$ increase, $h$ decreases, and
+$[1/(xN^2)]/h$ decreases like $L^{-16}$. The other nonconstant error
+bounds are sums of positive multiples of negative powers. Thus the
+comparisons at $L_1$ suffice on the whole interval $[L_1,\infty)$.
+They ensure positivity of the defining quantities on the full band,
+$R>1$ for active sources, the relative-gap conditions, and all matching
+conditions. The estimate $1/r_{\rm hi}-L/N>1/2$ bounds the proportion
+of the corner complement on each positive target face by $3/4$.
+For $n\ge65$ the resulting bad-event probability is less than
+$(3/4)^{64}<\varepsilon_A/8$.
+Each of the other four target events has failure probability less than
+$\varepsilon_A/8$, so the probability of their union with this event
+is below $5\varepsilon_A/8<\varepsilon_A$.
+Here the profile error $90000000000/N$ is exactly
+$200000^2/(Nq_{\min}^2)$, including the contribution of the fixed target
+coordinate. The product bound $512Lh=2^{-71}$ is constant. The profile
+comparison, the pointwise $J$ estimate, the count on negative fixed-coordinate
+faces, and the radial width therefore remain valid on the entire range.
+
+The remaining two exponential errors use the Taylor inequality
+$e^y\ge y^{10}/10!$. Since $C_{\rm src}r_{\rm hi}<1$ and
+\[
+ \eta-\chi-\eta/400>1/10000,\qquad c_S=917/10000000,
+\]
+the loss from source deletion is bounded above by
+\begin{equation}\label{eq:profile-cap-power}
+ S_{10}(L)=\frac{10!C_{\rm src}r_{\rm hi}}{2^{-80}c_S^{10}L^9},
+\end{equation}
+retaining the $1-1/n$ factor in the full corner exponent.
+At $L_1$ we have
+$C_{\rm src}r_{\rm hi}L_1/2^{-80}<2^{110}$ and $c_SL_1>2^{16}$, so
+$S_{10}(L_1)<10!/2^{50}<e$. Thereafter the bound decreases as $L^{-9}$.
+This also bounds the term in \eqref{eq:profile-eventual-guards} with the
+stronger exponential coefficient $(\eta-\chi)/2$, since
+$(\eta-\chi)/2>1/10000$.
+
+For the same global $\tau$, set $\nu=47/200000$. The tenth-order Taylor
+bound gives
+\begin{equation}\label{eq:profile-tau-power}
+ \tau/k\le T_{10}(L)=\frac{10!r_{\rm hi}}{2^{-80}\nu^{10}L^{17/2}}.
+\end{equation}
+We have $\sqrt{L_1}=2^{15}$,
+$r_{\rm hi}L_1^{3/2}/2^{-80}<2^{126}$, and $\nu L_1>2^{17}$.
+Hence $T_{10}(L_1)<10!/2^{44}<e$; this bound decreases as $L^{-17/2}$.
+The original $B_n$ is at least $T_n-4n/L$, since $x\in[L/2,L]$ and
+Lemma~\ref{lem:integral-uniform} applies. For $L\ge64$ one has
+$\log L<L/4$, hence $B_n(t)-\gamma_0n>nL/2>0$.
+The upper bound $B_n(t)\le nL$ also holds because $x>4$.
+The explicit range thus ensures positivity of the radicands, the
+ambient row and column bounds, and control of both source deletion
+and the original eligibility threshold.
+
+\subsection{Full cost and the exact logarithmic term}\label{subsec:profile-exact-scalar}
+Retain the exact term $p=-\log(1-\sigma)=\log(1000/917)$.
+The original full expression satisfies
+\begin{equation}\label{eq:exact-profile-price}
+ \frac{\Phi_{\rm p}-T_n}{n}
+ \le-\gamma_0+p+e^{-L}+e^{-\sigma L}+2\sqrt L e^{-\sigma L/2}.
+\end{equation}
+Put $u=83/917$. Integrating the finite geometric identity gives
+$\log(1+u)<S_7(u)=\sum_{j=1}^7(-1)^{j+1}u^j/j<4333/50000$;
+the second inequality is an exact rational comparison. Therefore
+\[
+ \gamma_0-4333/50000-23/100=17/50000>0.
+\]
+For all $L\ge L_1$, the bound $n\ge L^2/2$ and the fourth-order Taylor
+inequality give the remainder bound
+\[
+ R_4(L)=2/L^2+4!/(\sigma L)^4+2\sqrt L\,4!/(\sigma L/2)^4.
+\]
+The three terms decrease as $L^{-2},L^{-4},L^{-7/2}$, respectively.
+At $L_1$ we have $\sigma L_1>2^{26}$, $\sigma L_1/2>2^{25}$, and
+$\sqrt{L_1}=2^{15}$. Thus
+\[
+ R_4(L_1)<2^{-59}+4!/2^{104}+2^{16}4!/2^{100}<17/50000.
+\]
+It follows that the same full expression satisfies
+$\Phi_{\rm p}<T_n-(23/100)n$ for all $L\ge2^{30}$, proving
+Theorem~\ref{thm:profile}. More generally, every fixed
+$c<\gamma_0+\log(917/1000)$ gives $\Phi_{\rm p}<T_n-cn$
+for sufficiently large dimensions. Retaining the exact logarithmic
+term gives these consequences for the same full $\Phi_{\rm p}$.
+\subsection{Parameters for the two profiles and one-sided deviations on each face}\label{subsec:cantelli-parameters}
+To lower the dimension threshold, we retain both the first- and the
+second-order integral profiles on the target faces. The second profile
+controls the centered variance of the logarithm of the product on each
+source face. A one-sided deviation inequality then exploits the fact that
+the truncation threshold lies on only one side of the mean. We fix local
+notation anew in this section. Let $L\ge L_*=8192$ and set
+\begin{equation}\label{eq:cantelli-tuple}
+\begin{gathered}
+ s=3/2,\quad q_{\min}=2/3,\quad q_{\max}=11569/12800,\quad
+ \sigma=25/256,\quad\chi=63/1280,\\
+ x=(231/256)L,\quad t=n/x,\quad\beta=1+1/t,\quad
+ \zeta=n^{-3},\quad\epsilon=\zeta t,\quad\kappa=\beta-\zeta,\\
+ \delta=2^{-19},\quad r_{\rm lo}=1+\delta,\quad r_{\rm hi}=s q_{\max}-\delta,
+ \quad h=1/(768L),\\
+ \theta=e^{-\chi x},\quad k=nh\theta/r_{\rm hi},\quad
+ e_B=e_N=e_T=2^{-19},\quad e_J=e_R=e_S=e_D=2^{-20},\\
+ \varepsilon_A=1/65536,\quad \mathcal R=9717/10000,\quad
+ m_*=3043/10000,\quad\gamma_*=291/1000.
+\end{gathered}
+\end{equation}
+Here $q_{\max}\ne1-\sigma$. Define the exact constants
+\begin{equation}\label{eq:cantelli-budget}
+\begin{gathered}
+ P_*=1-e_B-6/768,\quad U_-=P_*(1-e_N)/(1+e_J),\quad
+ U_+=(1+e_N)/[P_*(1-e_J)],\\
+ M_*=2(1+e_R)U_+,\quad
+ b_*=2\mathcal R(1-e_R)U_--e_S-e_T,\quad \Gamma_*=m_*b_*/M_*.
+\end{gathered}
+\end{equation}
+Direct rational comparisons give $0<P_*<1$, $M_*>2$, and $b_*>0$, as well as
+\[
+ 0<\gamma_*<(1-e_D)\Gamma_*<\Gamma_*<1.
+\]
+Retain the corner set $D$ and its measure $\lambda$.
+Let $\mathcal A_0=\{r=\norm w_\infty\in[r_{\rm lo},r_{\rm hi}]\}$ denote
+the target band. Define the full source band by
+$\mathcal P_0=\{q=\norm z_\infty/t\in[q_{\min},q_{\max}]\}$ and put
+$\mathcal P=D\cap\mathcal P_0$. On the whole of $\mathcal P_0$ define
+\[
+ \rho=tq,\quad R=sq-h,\quad a_0=(1-\epsilon)q,\quad g=R-a_0,
+ \quad \ell_R(z_i)=\min\left(1,\frac{R+\kappa\rho-|z_i|}{2R}\right),
+\]
+\[
+ G(z)=\prod_i\ell_R(z_i),\quad b(z)=\min(1,\theta/G(z)),\qquad
+ a_{\rm rad}(w)=r/r_{\rm hi}\quad(w\in\mathcal A_0).
+\]
+Extend each weight by zero off its corresponding band. Both weights
+take values in $[0,1]$. For a given target radius, the full matching
+interval and reference point are specified by
+\[
+ q_-=(r-h)/s,\qquad q_+=(r+h)/s,\qquad q_b=q_+,
+ \qquad R(q_b)=r.
+\]
+Write $N=N(L)=L^{64}/64!\le e^L=n$. The conditions verified below include
+\begin{equation}\label{eq:cantelli-geometry}
+\begin{gathered}
+ 2h<\delta,\quad h\le2^{-20}<1/1000,\quad
+ q_{\max}/(xN^2)\le h/s,\quad1/(xN^2)<1/2,\\
+ Nq_{\min}/x>4r_{\rm hi},\quad N/x>r_{\rm hi},\quad
+ x/N<1,\quad xN^2>1,\quad2\le x\le L.
+\end{gathered}
+\end{equation}
+The entire matching interval consequently lies in the source band,
+and $\rho\ge tq_{\min}>4r_{\rm hi}$, $\beta<2$, and $\kappa>1$.
+The functions $R,a_0,G$ are positive throughout the full band.
+For an active source, that is, one with a matching target, we have
+\[
+ 1<r_{\rm lo}-2h<R\le r<3/2,\qquad
+ g-R/3=\epsilon q-2h/3\le0,\qquad0<g\le R/3.
+\]
+A source with no matching target may have $R<1$, but its final column
+is zero. Both bands lie within radius $t$. They are disjoint because
+the target radius is smaller than $3/2$, whereas the source radius is
+larger than $4$. We apply the local relative-gap lemma below only to
+active sources.
+\subsection{Closed forms, derivative bounds, and target means for two integral profiles}\label{subsec:cantelli-profiles}
+For fixed $|v|\le r$, put $\phi=-\log\ell_R$ on the full source-coordinate interval $[-\rho,\rho]$ and define
+\[
+ J_j(v;q)=\frac1{2\rho}\int_{-\rho}^{\rho}
+ \one_{\{|z-v|<\kappa\rho\}}\frac{\phi(z)^j}{\ell_R(z)}\dint z,
+ \qquad j=0,1,2,
+\]
+Here $J_0=J$, and $J_2$ integrates $\phi^2/\ell_R$. The variance of the full logarithmic sum will be computed under the independent coordinate law on each face.
+Put $m=(|v|-a_0)_+$, $u=(g-m)_+$, and $Q(R,y)=-\log(1-y/(2R))$.
+Equation~\eqref{eq:relative-J-closed} still holds. Substitution on the source tails gives
+\begin{equation}\label{eq:cantelli-profile-closed}
+ J_1=\frac{R[Q(R,g)^2+Q(R,u)^2]}{2\rho},\qquad
+ J_2=\frac{R[Q(R,g)^3+Q(R,u)^3]}{3\rho}.
+\end{equation}
+The corresponding tail antiderivatives are $RQ^2$ and $(2R/3)Q^3$.
+If $m>g$, then $\phi=0$ on the additional central interval that is removed, so both formulas continue to hold.
+
+On the relative domain, $Q\le\log(6/5)<1/5$, $|Q_R|\le1/(5R)$, and $Q_y\le3/(5R)$.
+Differentiate with $n,t,h,\epsilon,r,v$ fixed. Then $R'=3/2$ and $g'=1/2+\epsilon<1$.
+The derivative of the full tail $Q(R,g)$ is bounded in magnitude by $9/(10R)$. For the other tail, when $m>0$,
+$u=(R-|v|)_+$, so the derivative is bounded in magnitude by $6/(5R)$.
+If $S_j=Q(R,g)^j+Q(R,u)^j$, then
+\[
+ S_2\le2/25,\quad |S_2'|\le21/(25R),\qquad
+ S_3\le2/125,\quad |S_3'|\le63/(250R).
+\]
+Also $(R/(j\rho))'=h/(jq\rho)$, so the derivative of the prefactor must be retained.
+Combining these estimates with the proof for $J$ in Section~\ref{subsec:relative-J} gives
+\begin{equation}\label{eq:cantelli-strong}
+\begin{gathered}
+ |\partial_q\log J|<3/\rho,\quad |J-1|<1/(3\rho),\\
+ 0\le J_1<3/(50\rho),\quad
+ |\partial_qJ_1|\le(21+3h)/(50\rho)<1/(2\rho),\\
+ 0\le J_2<1/(125\rho),\quad
+ |\partial_qJ_2|\le(21+2h)/(250\rho)<1/(10\rho).
+\end{gathered}
+\end{equation}
+The functions are continuous and assembled from finitely many smooth branches whose derivatives have a common bound.
+Hence they are absolutely continuous on the closed matching interval. Kinks can occur at the onset of capture, and all derivatives are understood almost everywhere.
+
+At the base point $R=r$, let $W$ be uniform on the full target-coordinate interval $[-r,r]$.
+Fubini's theorem and the moment calculation in Section~\ref{subsec:relative-J} give
+\begin{equation}\label{eq:cantelli-loglaw}
+ \mathbb EJ=1,\qquad
+ -6g^3/\rho_b^2\le\mathbb E\log J\le0,\qquad
+ \operatorname{Var}(\log J)\le12g^3/\rho_b^2.
+\end{equation}
+The logarithmic contribution of a fixed target coordinate $\pm r$ is deterministic and lies in $[-g/\rho_b,0]$.
+The fraction of values of $W$ that capture a fixed source point is exactly $\ell_r$. Fubini therefore cancels one inverse factor and gives
+\begin{equation}\label{eq:cantelli-Fubini}
+\begin{aligned}
+ \mathbb E_WJ_1&=\mathbb E_{\rm full}\phi
+       =(2R/\rho_b)(1-a+a\log a),\\
+ \mathbb E_WJ_2&=\mathbb E_{\rm full}\phi^2
+       =(2R/\rho_b)K_2(a),\quad a=1-g/(2R)\ge5/6,\\
+ K_2(a)&=\int_a^1(\log y)^2\dint y
+       =2-a[(-\log a)^2+2(-\log a)+2].
+\end{aligned}
+\end{equation}
+Write $Q_0=\log(6/5)$. The corresponding limiting coefficients are
+\[
+ \mu_1=1/2-(5/2)Q_0<221/5000,\qquad
+ \mu_2=3K_2(5/6)=1-5Q_0-(5/2)Q_0^2.
+\]
+The first inequality requires a lower bound for $Q_0$. For example, the eight-term even partial sum of the alternating series gives
+$Q_0>3988283/21875000$, which yields the strict inequality on substitution.
+For a positive lower bound on the second moment we also use the exact multiplicative structure:
+\[
+ a-5/6=h/(3R)-\epsilon q/(2R)\in[0,h/(3R)],\qquad
+ R/q=s-h/q.
+\]
+Since $K_2'(a)=-(\log a)^2$ and $Q_0<1/5$,
+\[
+ K_2(a)\ge K_2(5/6)-h/75,\qquad
+ 2(R/q)K_2(a)\ge\mu_2-h(\mu_2+1/25).
+\]
+At the base point the fixed target coordinate satisfies $J_1(\pm r)<3/(100\rho_b)$ and
+$J_2(\pm r)<1/(250\rho_b)$.
+Thus $S_2=\sum_iJ_2(w_i;q_b)$ satisfies the following bounds on each full target face:
+\begin{equation}\label{eq:cantelli-secondmean}
+ (1-1/n)[\mu_2-h(\mu_2+1/25)]
+ \le\mathbb ES_2/x\le\mu_2+1/(250nq_{\min}).
+\end{equation}
+This keeps the $n-1$ free coordinates distinct from the fixed target coordinate.
+\subsection{Six events on full target faces and a bound on the entire matching interval}\label{subsec:cantelli-target}
+On each full signed target face, $n-1$ coordinates are independently uniform on $[-r,r]$, and the remaining coordinate is fixed at $\pm r$.
+Put $N_i(q)=1+\one_{\{|w_i|<a_0(q)\}}$, $N_\Sigma=\sum_iN_i$, and
+$E_\pm=n+(n-1)a_0(q_\pm)/r$.
+Define $\mathcal A$ as the intersection of $\mathcal A_0$ with the following six events:
+\begin{equation}\label{eq:cantelli-six}
+\begin{gathered}
+ \left|\sum_i\log J(w_i;q_b)\right|\le e_B,\\
+ |N_\Sigma(q_-)-E_-|\le e_Nn/4,\qquad
+ |N_\Sigma(q_+)-E_+|\le e_Nn/4,\qquad w\in D,\\
+ \sum_iJ_1(w_i;q_b)\le(221/5000+1/100000)x,\\
+ (527/100000)x\le\sum_iJ_2(w_i;q_b)\le(53/10000)x.
+\end{gathered}
+\end{equation}
+We bound the probability of the union of the six bad events by the sum of their probabilities. Since $g<1/2$, \eqref{eq:cantelli-loglaw} gives the following upper bounds for the absolute mean and the variance of the logarithmic sum:
+\[
+ M_L=\frac{3L^2}{4q_{\min}^2N}+\frac{L}{2q_{\min}N},\qquad
+ V_L=\frac{3L^2}{2q_{\min}^2N}.
+\]
+The conditions $M_L\le e_B/2$ and $4V_L/e_B^2\le\varepsilon_A/8$ bound the probability of the first bad event by Chebyshev's inequality.
+Since $a_0<r$, the fixed target coordinate contributes $N_i=1$, while $N_i-1$ is Bernoulli on each free coordinate.
+The probability of each of the two bad count events is at most $4/(e_N^2N)\le\varepsilon_A/8$.
+The corner complement is empty on negative fixed faces. On a positive fixed face the fraction of the free-coordinate interval is
+$1+x/(2n)-1/(2r)$. The conditions
+\[
+ 1+x/(2N)-1/(2r_{\rm hi})\le3/4,\quad
+ N\ge75,\quad (3/4)^{74}\le\varepsilon_A/8
+\]
+bound the probability of the fourth bad event.
+The sum of the first-profile means over the free coordinates is at most $(221/5000)x$, and the fixed target term is at most $x/200000$ for $n\ge9000$.
+The sum of the variances of the free terms is at most $9n/(2500\rho_b^2)$. Thus the probability of the fifth bad event is at most
+\[
+ 324000000/n\le324000000/N\le\varepsilon_A/8.
+\]
+Equation~\eqref{eq:cantelli-secondmean} and the exact logarithm bounds below give
+\[
+ (528/100000)x<\mathbb ES_2<(5295/1000000)x.
+\]
+The mean is at distance at least $x/200000$ from both endpoints of the sixth event.
+The sum of the variances of the free terms is at most $n/(125^2\rho_b^2)$, so the probability of failure is at most
+$5760000/n\le5760000/N\le\varepsilon_A/8$.
+The sum of the six bad-event probabilities is less than $\varepsilon_A$. Each shell face carries weight $\dint r/(2r)$, and therefore
+\begin{equation}\label{eq:cantelli-mass}
+ \lambda(\mathcal A)\ge(1-\varepsilon_A)n\log(r_{\rm hi}/r_{\rm lo})>m_*n.
+\end{equation}
+All these probabilities were computed on full target faces, before imposing the corner condition.
+
+The fixed-source-face factor is $\ell_*=(1+a_0/R)/2$. Its derivative has the sign of the following expression:
+\[
+ \ell_*'=-(1-\epsilon)h/(2R^2)<0.
+\]
+Thus $N_\Sigma/(2n\ell_*)$ is nondecreasing.
+At $q_-$ the ratio of the mean falls short of $1$ by at most $2h+1/n$. At $q_+$, the identity $R=r$ makes the ratio of the mean at most $1$.
+Count fluctuations change this ratio by at most $e_N/4$. The condition $2h+1/N\le3e_N/4$ therefore gives
+\[
+ 1-e_N\le N_\Sigma/(2n\ell_*)\le1+e_N
+\]
+throughout the matching interval.
+By $n/\rho\le3x/2$, the interval width $4h/3$, and the derivative bounds in \eqref{eq:cantelli-strong},
+\begin{equation}\label{eq:cantelli-bridges}
+\begin{gathered}
+ P_*\le\prod_iJ(w_i;q)\le1/P_*,\qquad
+ 1-e_J\le J(w_i;q)\le1+e_J,\\
+ \left|\sum_iJ_1(q)-\sum_iJ_1(q_b)\right|\le xh,\quad
+ \left|\sum_iJ_2(q)-\sum_iJ_2(q_b)\right|\le xh/5.
+\end{gathered}
+\end{equation}
+The logarithmic product loss in the first line is at most $6Lh=6/768$. For the coordinatewise bound, use $x/(3q_{\min}N)\le e_J$.
+Since $h\le1/100000$ and $h/5<1/1000000$, throughout the matching interval we have
+\begin{equation}\label{eq:cantelli-wholeprofiles}
+ \sum_iJ_1\le2211x/50000,\qquad
+ 5269x/1000000\le\sum_iJ_2\le5301x/1000000.
+\end{equation}
+\subsection{Variance on each source face and the Cantelli retention fraction}\label{subsec:cantelli-retention}
+Fix $w\in\mathcal A$, a source radius, and a captured signed source face $j$.
+Each free source coordinate has density $\one_{\rm capture}/(\ell_RJ_i)$
+relative to the uniform distribution, and these coordinates are independent.
+The fixed coordinate contributes the deterministic value
+$Q_{\rm pin}=-\log\ell_*\le Q_0<183/1000$ to $\phi$.
+Consequently, for $V=-\log G$,
+\begin{align*}
+ \mathbb E(V\mid j)&=Q_{\rm pin}+\sum_{i\ne j}J_{1i}/J_i\le p+\mu_*x,\\
+ \operatorname{Var}(V\mid j)&=
+ \sum_{i\ne j}\bigl[J_{2i}/J_i-(J_{1i}/J_i)^2\bigr]\le v_*x,\\
+ p&=183/1000,\quad \mu_*=2211/[50000(1-e_J)],\quad v_*=531/100000.
+\end{align*}
+For the variance bound we restore the omitted nonnegative second-order term
+and use $(5301/1000000)/(1-e_J)<v_*$.
+The fixed source coordinate has zero variance. This is the distribution
+used in the inverse capture integral on the full domain.
+
+Let $d_* =\chi-\mu_*>0$, $x_*=(231/256)8192=7392$, and $u(x)=d_*x-p$.
+An exact finite comparison gives
+\begin{equation}\label{eq:cantelli-base-ret}
+ u(x_*)>0,\qquad \mathcal R<\frac{u(x_*)^2}{v_*x_*+u(x_*)^2}.
+\end{equation}
+For $x\ge x_*$,
+$\frac{\dint}{\dint x}[u(x)^2/x]=d_*^2-p^2/x^2>0$.
+The retention fraction on the right is therefore nondecreasing in $x$.
+For a mean-zero random variable $Y$ of variance $v$ and $d>0$,
+Markov's inequality applied to $(Y+v/d)^2$ gives Cantelli's inequality
+$\mathbb P(Y\ge d)\le v/(v+d^2)$.
+Applying it separately to each source face gives
+\[
+ \mathbb P_{\rm inv}(V>\chi x\mid j)
+ \le\frac{v_*x}{v_*x+u(x)^2}\le1-\mathcal R.
+\]
+We then mix the probabilities with the source-face weights. Applying
+the inequality before mixing accounts for differences in the face means.
+The ratio $b/(\theta/G)=\min(1,G/\theta)$ equals $1$ on $G\ge\theta$
+and lies in $[0,1]$ everywhere. The full inverse source-row shell coefficient is
+\[
+ U=\frac{\prod_iJ_i}{2\ell_*}\sum_i\frac{N_i}{J_i}
+ \quad\text{satisfying}\quad U_-n\le U\le U_+n.
+\]
+This retains every source face, both signs and the omitted-coordinate factors.
+After applying the soft weight, the full source-shell coefficient lies
+between $\mathcal R\theta U_-n$ and $\theta U_+n$.
+\subsection{Full row and column bounds for one kernel, with two distinct exponents}\label{subsec:cantelli-degrees}
+The final kernel is
+\[
+ K(w,z)=\one_{\mathcal A}(w)\one_{\mathcal P}(z)
+ \one_{\{|r-sq|<h\}}\one_{\{\norm{z-w}_\infty<\kappa\rho\}}
+ a_{\rm rad}(w)b(z).
+\]
+This is a $[0,1]$-valued Borel kernel supported on the two disjoint bands.
+The exact logarithmic width of the matching source interval is $\log((r+h)/(r-h))$.
+From $1\le\operatorname{atanh}(u)/u\le(1-u^2)^{-1}$ and the radial-width condition,
+\[
+ (1-e_R)\frac{2h}{r_{\rm hi}}
+ \le\frac r{r_{\rm hi}}\log\frac{r+h}{r-h}
+ \le(1+e_R)\frac{2h}{r_{\rm hi}}.
+\]
+Thus, before removing the source corner, the row integral lies between $2\mathcal R(1-e_R)U_-k$ and $M_*k$.
+Fix the source point and, for a matching target radius $r\ge R$, put
+$\ell_i(r)=\min(1,(r+\kappa\rho-|z_i|)/(2r))$.
+If $\ell_i(r)<1$, exactly one of the two fixed target signs is captured; otherwise there are at most two.
+Since $\ell_i(r)>1/2$, the full target face coefficient is at most
+\[
+ \frac12\sum_i T_i\prod_{j\ne i}\ell_j(r)
+ \le n\prod_i\ell_i(r)\le nG(z).
+\]
+The target weight converts $\dint r/r$ exactly into $\dint r/r_{\rm hi}$, and the matching target interval has ordinary width at most $2h$.
+Using $bG\le\theta$ gives the full column bound $2nh\theta/r_{\rm hi}=2k<M_*k$.
+A source with no match has zero column integral, and restricting to the good target set and imposing the corner conditions can only decrease this bound.
+
+Set
+\begin{equation}\label{eq:cantelli-rates}
+\begin{gathered}
+ \eta=(1-q_{\max})/(2q_{\max})=1231/23138,\quad
+ C_{\log}=\log(q_{\max}/q_{\min}),\\
+ c_S=(\eta-\chi)(1-\sigma)=13627383/3790929920>0,\\
+ c_T=\sigma/2-\chi(1-\sigma)=1447/327680>0.
+\end{gathered}
+\end{equation}
+The source corner complement contains no negative fixed source face. On positive faces the free-coordinate fraction is
+$1-(1-q)/(2\rho)$. Its full mass is at most
+$C_{\log}n\exp[-(1-1/n)\eta x]$.
+Since both weights are at most $1$, this unweighted mass bounds the removal from each row.
+The condition $\eta x/N\le1/1025$ and the inequality $e^u\le(1-u)^{-1}$ give
+$\exp(\eta x/n)\le1025/1024$.
+Let $C_{\log}^+$ be the exact upper bound given in the next subsection, and set $S_{64}(y)=\sum_{j=0}^{64}y^j/j!$. Then
+\begin{equation}\label{eq:cantelli-cappay}
+ \begin{aligned}
+ \frac{\mathrm{Cap}}k&\le\frac{1025}{1024}C_{\log}^+r_{\rm hi}768L e^{-c_SL}\\
+ &\le\frac{(1025/1024)C_{\log}^+r_{\rm hi}768L}{S_{64}(c_SL)}\le e_S.
+ \end{aligned}
+\end{equation}
+The estimate uses the full logarithmic mass of the band. The exponents $c_S,c_T$ are distinct.
+
+The original corner integral with $I_n\le\log t$ gives $B_n\ge(n/2)\log t$.
+Since $e^{L/2}\ge(L/2)^2/2\ge L\ge x$, we have $\log t\ge L/2$ and hence
+$B_n\ge nL/4>\gamma_*n$. Also, $B_n\le nL$ and $A_n\le ne^{-\sigma L}$.
+Use the same threshold as in the original algorithm:
+\[
+ \tau=\sqrt{A_n(t)(B_n(t)-\gamma_*n)}>0.
+\]
+Its full contribution is bounded by
+\begin{equation}\label{eq:cantelli-taupay}
+ \frac\tau k\le r_{\rm hi}768L^{3/2}e^{-c_TL}
+ \le\frac{r_{\rm hi}768L^{3/2}}{S_{64}(c_TL)}\le e_T.
+\end{equation}
+Thus the final reference-measure row integral minus $\tau$ is at least $b_*k$, and both the row and column integrals are at most $M_*k$.
+\subsection{An exact finite threshold and all larger parameters}\label{subsec:cantelli-gates}
+We give a uniform rational verification of the preceding conditions.
+For $v>1$ put $z=(v-1)/(v+1)$ and define
+\[
+ H_-(v)=2\sum_{j=0}^{63}\frac{z^{2j+1}}{2j+1},\qquad
+ H_+(v)=H_-(v)+\frac{2z^{129}}{129(1-z^2)}.
+\]
+The positive series and a geometric tail bound give $H_-(v)<\log v<H_+(v)$.
+Set $Q_-=H_-(6/5)$, $Q_+=H_+(6/5)$, and
+\[
+ \mu_2^-=1-5Q_+-(5/2)Q_+^2,\quad
+ \mu_2^+=1-5Q_--(5/2)Q_-^2,\quad
+ C_{\log}^+=H_+(q_{\max}/q_{\min}).
+\]
+At $L=L_*$, with $N=L_*^{64}/64!$ and $h=1/(768L_*)$, we check \eqref{eq:cantelli-geometry} and \eqref{eq:cantelli-base-ret} together with the following exact rational inequalities:
+
+\begin{equation}\label{eq:cantelli-gates1}
+\begin{gathered}
+ N\ge9000,\quad x/N\le1/1000,\quad x/(3q_{\min}N)\le e_J\le1/1024,\\
+ M_L\le e_B/2,\quad4V_L/e_B^2\le\varepsilon_A/8,\quad
+ 4/(e_N^2N)\le\varepsilon_A/8,\quad2h+1/N\le3e_N/4,\\
+ 1+x/(2N)-1/(2r_{\rm hi})\le3/4,\quad(3/4)^{74}\le\varepsilon_A/8,\\
+ 324000000/N\le\varepsilon_A/8,\quad5760000/N\le\varepsilon_A/8,\\
+ h\le1/100000,\quad h/5<1/1000000,\quad
+ (5301/1000000)/(1-e_J)<531/100000,\\
+ 1/2-(5/2)Q_-<221/5000,\quad Q_+<183/1000,\quad0<\mu_2^-<\mu_2^+,\\
+ (1-1/N)[\mu_2^--h(\mu_2^++1/25)]>528/100000,\\
+ \mu_2^++1/(250Nq_{\min})<5295/1000000.
+\end{gathered}
+\end{equation}
+The exact comparisons for the budget and the two tails are
+\begin{equation}\label{eq:cantelli-gates2}
+\begin{gathered}
+ [1-(h/r_{\rm lo})^2]^{-1}\le1+e_R,\quad
+ (1-\varepsilon_A)H_-(r_{\rm hi}/r_{\rm lo})>m_*,\\
+ 0<\gamma_*<(1-e_D)\Gamma_*<\Gamma_*<1,\quad
+ \eta x/N\le1/1025,\quad c_SL_*>4,\quad c_TL_*>4,\\
+ \frac{(1025/1024)C_{\log}^+r_{\rm hi}768L_*}{S_{64}(c_SL_*)}\le e_S,
+ \qquad\frac{r_{\rm hi}768L_*\,91}{S_{64}(c_TL_*)}\le e_T,\\
+ (L_*/2)^2/2\ge L_*,\quad L_*/4>\gamma_*,\quad
+ H_+(256/231)<257/2500,\quad \sigma L_*/2>4,\\
+ \frac1{N(L_*)}+\frac1{S_{64}(\sigma L_*)}
+       +\frac{182}{S_{64}(\sigma L_*/2)}<1/5000.
+\end{gathered}
+\end{equation}
+The inequality $\sqrt{8192}<91$ is used only for the upper bound at the base point.
+Each displayed rational inequality can be checked by clearing denominators. The supplementary material provides an integer-arithmetic certificate for every comparison and an independent checker.
+
+We now show why the base-point comparisons suffice for every $L\ge L_*$.
+The quantity $x/N$ is a constant times $L^{-63}$, while the upper bound for $\epsilon q_{\max}/h$ decays like $L^{-128}$.
+Both $M_L$ and $V_L$ are positive linear combinations of $L^{-62}$ and $L^{-63}$; the bad-event proportions for the counts and profiles decay like $L^{-64}$.
+The quantity $Nq_{\min}/x$ grows like $L^{63}$, while the radial error and the drift in the count decrease.
+Both factors in the lower bound for the second moment are positive and increasing, and the upper bound decreases.
+The logarithmic product loss $6Lh=6/768$ is constant. The monotonicity of the Cantelli ratio was proved separately.
+The remaining geometric conditions involve only constants, increasing positive-power lower bounds, or decreasing positive inverse-power upper bounds, so they continue to hold.
+
+For the exponential tails we use the monotonicity of ratios with the full positive partial sum in the denominator.
+For $y\ge2$ and $y\ge4$, respectively, we have
+\[
+ yS_{64}'(y)-S_{64}(y)\ge-1+y^2/2\ge0,
+\]
+\[
+ yS_{64}'(y)-\tfrac32S_{64}(y)
+ \ge-\tfrac32-y/2+y^2/4\ge0.
+\]
+All omitted terms have nonnegative coefficients. It follows that $L/S_{64}(cL)$ and $L^{3/2}/S_{64}(cL)$ decrease on their respective ranges.
+The inequalities in \eqref{eq:cantelli-gates2} check the starting point for each of $c_S,c_T$, so the bounds
+\eqref{eq:cantelli-cappay}--\eqref{eq:cantelli-taupay} hold throughout both infinite tails.
+The finite-dimensional correction $\eta x/N$ also decreases. Applying the same argument to the exponents $\sigma$ and $\sigma/2$
+shows that the remainder bounds with $S_{64}$ in the denominator and numerator powers $0$ or $1/2$ decrease.
+These monotone upper bounds verify the conditions throughout the infinite range.
+\subsection{A common finite history, general inputs, and the exact full cost}\label{subsec:cantelli-finish}
+For every finite dilation $\mathfrak a\ge8n^4$ in the original algorithm,
+keep the actual increments. Normalize by the radius of the last selected
+cube with positive contribution, which has smallest such radius, and
+reflect the last center. Write $\alpha=\mathfrak a/(\mathfrak a+1)$ and
+$c=(\mathfrak a\beta-1)/(\mathfrak a+1)$, and keep the definitions of
+$\mu_{\mathfrak a},\lambda_{\mathfrak a}$ in
+\eqref{eq:mu}--\eqref{eq:lambda-a}. By Lemma~\ref{lem:actual},
+$\mu_{\mathfrak a}\le\lambda_{\mathfrak a}$; their masses are the actual
+uncaptured weight and $\alpha^{-n}J_{\mathfrak a}(t)$, respectively.
+Since
+\[
+ \alpha-cm-(1-\beta m)=\frac{(\beta+1)m-1}{\mathfrak a+1}>0,
+\]
+we have the exact identity $\lambda_{\mathfrak a}=c_{\mathfrak a}\lambda$
+on $\mathcal A,\mathcal P\subset D$, where
+$c_{\mathfrak a}=\alpha^{-n}\ge1$.
+If an actual target term $j$ meets $\mathcal A$, then
+$cr_j\le\norm{u-w}_\infty<\alpha+r_{\rm hi}<3$, so $r_j<3$.
+An actual source term $i$ has $r_i\ge\rho>4$ and therefore precedes $j$
+in the same selection history, in which each chosen cube has largest
+eligible radius.
+If $K(w,z)>0$ with $z,w$ coming from these terms, respectively,
+the scaled distance between the original centers is strictly less than
+the first quantity in
+\[
+ \kappa\rho+\frac{r_i+r_j}{\mathfrak a+1}
+ \le\left(\kappa+\frac2{\mathfrak a+1}\right)r_i
+ <\alpha\beta r_i,
+\]
+where the last inequality uses
+\[
+ \alpha\beta-\kappa-\frac2{\mathfrak a+1}
+ =\zeta-\frac{\beta+2}{\mathfrak a+1}>0.
+\]
+Thus every pair counted by the kernel captures the target center in the
+target term's original eligibility test. Integrating only over the
+included portion of each actual source increment gives a contribution
+no greater than its original weight. Since $a_{\rm rad},b\le1$, the actual
+weighted target row is at most $a_{\rm rad}\tau\le\tau$ for
+$\mu_{\mathfrak a}$-almost every target.
+
+Let $E=\iint K\dint\lambda\dint\lambda$. Under the finite envelope the
+energy is exactly $c_{\mathfrak a}^2E$, the degree is at most
+$c_{\mathfrak a}M_*k$, and the target mass is
+$c_{\mathfrak a}\lambda(\mathcal A)$. For the single missing measure
+$\nu_{\mathfrak a}=\lambda_{\mathfrak a}-\mu_{\mathfrak a}$, the two terms
+in the energy difference are controlled by
+$\nu_{\mathfrak a}(\mathcal A)$ and $\nu_{\mathfrak a}(\mathcal P)$.
+These sets are disjoint, so their masses sum to at most the full finite
+corner deficit $\Delta_{\mathfrak a}$. Lemma~\ref{lem:energy} gives
+\begin{equation}\label{eq:cantelli-actual-deficit}
+\begin{aligned}
+ \Delta_{\mathfrak a}
+ &\ge\frac{c_{\mathfrak a}^2E-\tau c_{\mathfrak a}\lambda(\mathcal A)}
+              {c_{\mathfrak a}M_*k}
+ \ge\frac{E-\tau\lambda(\mathcal A)}{M_*k}\\
+ &\ge\lambda(\mathcal A)b_*/M_*\ge\Gamma_*n>\gamma_*n.
+\end{aligned}
+\end{equation}
+The two weights enter the energy comparison after selection, with the
+original increments, original weights, and selection history unchanged.
+
+Substitute the deficit into the finite covering, overlap, and witness
+integral estimates. Retaining the entire covering factor gives
+\[
+ C_n\le\left[1+\frac{(\beta+1/\mathfrak a)^n}{\tau}\right]
+ \left[\tau+\mathfrak a^{-n}+\alpha^{-n}J_{\mathfrak a}(t)-\gamma_*n\right].
+\]
+For any $f\in L^1$, apply the argument to $|f|$. Each point of the strict
+level set has a witness of positive radius. The cubes obtained by shrinking
+these witnesses by a factor $\mathfrak a$ cover the level set, so each
+compact subset admits a finite subcover. The selected dilates are still
+witness cubes, and \eqref{eq:cantelli-actual-deficit} applies for any
+positive final radius. Thus Proposition~\ref{prop:finite} and
+Lemma~\ref{lem:open} give the estimate for the full level set, for arbitrary
+inputs and every positive radius. For fixed $n$, let
+$\mathfrak a\to\infty$ only in these uniform numerical upper bounds. This gives
+\begin{equation}\label{eq:cantelli-fullcost}
+ C_n\le(1+A_n/\tau)(\tau+B_n-\gamma_*n)
+       =\Fcal(A_n(t),B_n(t)-\gamma_*n)=:\Phi_*.
+\end{equation}
+The limit is taken only in the scalar constants.
+
+Finally, retain the exact positive term $-\log(1-\sigma)$. The scalar estimates
+give
+\[
+ B_n\le T_n-n\log(1-\sigma)+1,\qquad
+ A_n+2\sqrt{A_nB_n}\le n e^{-\sigma L}+2n\sqrt L e^{-\sigma L/2}.
+\]
+By \eqref{eq:cantelli-gates2}, $-\log(231/256)<257/2500$, and
+\[
+ \gamma_*-257/2500-47/250=1/5000.
+\]
+The sum of the positive remainders,
+$1/n+e^{-\sigma L}+2\sqrt L e^{-\sigma L/2}$, is strictly less than $1/5000$
+by the last line of \eqref{eq:cantelli-gates2} and monotonicity throughout
+the remaining range. Hence the same full square-root expression satisfies
+$\Phi_*<T_n-(47/250)n$, which proves Theorem~\ref{thm:cantelli}.
+\section{Applications}\label{sec:application}
+\subsection{Comparison of the full cost functions}
+We first compare the full cost functions for two parameter choices with bounded inverse column weights. Set
+\[
+ \begin{array}{c|c|c|c}
+ j&\sigma_j&\gamma_j&\text{Range}\\ \hline
+ 1&19/2^{20}&9775559871/281956214374400&L\ge2^{27}\\
+ 2&306632997/17592186044416&735063024285513/21076775872652902400&L\ge2^{32}
+ \end{array}
+\]
+and define the exact cost functions
+\[
+ t_j=\frac{n}{(1-\sigma_j)L},\qquad
+ \Phi_j=\Fcal(A_n(t_j),B_n(t_j)-\gamma_j n).
+\]
+Both ranges in the table lie within the range of Theorem~\ref{thm:explicit}.
+We compare the exact functions, including the positive square-root term in the cost.
+The corner integral satisfies
+\[
+ \frac n2 I_n(t)=\frac n2\int_1^t\ell_t(\rho)^{n-1}\frac{\dint\rho}{\rho}
+ \le\frac{nt}{n-1}\le4n/L
+\]
+The first inequality follows by using $\ell_t(\rho)\le\exp[-(1/\rho-1/t)/2]$ and substituting the reciprocal radius. The second uses $n\ge2$ and $1-\sigma_j>1/2$.
+Since $1-[(1+1/t_j)/2]^n>0$ and $n\log t_j\ge T_n$, we have
+\[
+ \Phi_j\ge B_n(t_j)-\gamma_jn
+ >T_n-n(\gamma_j+4/L).
+\]
+Both exact values satisfy $\gamma_j<1/1000$, and
+\[
+ \frac1{1000}+\frac4{2^{20}}<\frac1{40}.
+\]
+Thus, throughout the range of validity of each earlier function,
+\begin{equation}\label{eq:complete-comparison}
+ \Phi<T_n-n/40<\Phi_j.
+\end{equation}
+In each range in the table, the strict ordering of the full $\Fcal$ costs gives $C_n\le\Phi<\Phi_j$.
+We next compare the new profile cost with $\Phi$. The upper bound for the corner integral and $-\log(1-7/100)\ge7/100$ give
+\[
+ \Phi\ge B_n(t)-\gamma n>T_n-n(\gamma-7/100+4/L),
+ \qquad t=100n/(93L).
+\]
+The exact value of $\gamma$ satisfies $\gamma-7/100+4/2^{20}<23/100$, and the expression in parentheses decreases with $L$.
+Hence, on the common range $L\ge2^{30}$,
+\[
+ \Phi_{\rm p}<T_n-(23/100)n<\Phi.
+\]
+These inequalities compare the full radical expressions. The complete conditions for the new bound are given in Section~\ref{subsec:profile-threshold}.
+
+We retain the bounds with smaller thresholds below. When several apply, take the minimum of their exact upper bounds.
+
+We can also compare with the full cost obtained by radial calibration alone. Set
+\[
+ t_{\rm r}=1000n/(909L),\qquad
+ \Phi_{\rm r}=\Fcal(A_n(t_{\rm r}),B_n(t_{\rm r})-(61/200)n).
+\]
+The positive parameter cost satisfies $-\log(909/1000)\ge91/1000$, so the upper bound for the original integral gives
+\[
+ \Phi_{\rm r}\ge B_n(t_{\rm r})-(61/200)n
+ \ge T_n-n(61/200-91/1000+4/L).
+\]
+The expression in parentheses is already strictly below $23/100$ when $L=2^{20}$ and decreases thereafter. Thus, on the new explicit range,
+$\Phi_{\rm p}<T_n-(23/100)n<\Phi_{\rm r}$.
+This orders the full exact costs. The operator bound from the radial construction itself applies only in sufficiently large dimensions.
+When comparing operator bounds, take the intersection of that original range with the new one.
+
+\subsection{The two-profile bound and the higher-threshold bounds}
+Theorem~\ref{thm:cantelli} strictly improves the full cost from Theorem~\ref{thm:explicit} on the earlier explicit range.
+Indeed, for the latter theorem's parameter $t=100n/(93L)$, Lemma~\ref{lem:integral-uniform} and
+$-\log(93/100)\ge7/100$ give
+\[
+ \Phi\ge B_n(t)-\gamma n>T_n-n(\gamma-7/100+4/L).
+\]
+The exact value satisfies $\gamma-7/100+4/2^{20}<47/250$, so for $L\ge2^{20}$,
+\[
+ C_n\le\Phi_*<T_n-(47/250)n<\Phi.
+\]
+The positive square-root term remains part of the full cost.
+For the new two-profile parameters, the same integral upper bound and $-\log(231/256)\ge25/256$ give
+\[
+ \Phi_*\ge B_n(t)-(291/1000)n
+ >T_n-n(291/1000-25/256+4/L).
+\]
+When $L\ge2^{30}$, the expression in parentheses is at most
+$291/1000-25/256+4/2^{30}<23/100$, and therefore
+\[
+ C_n\le\Phi_{\rm p}<T_n-(23/100)n<\Phi_*.
+\]
+Thus $\Phi_*$ is available for $8192\le L<2^{30}$, and the smaller $\Phi_{\rm p}$ is available for $L\ge2^{30}$.
+Each range of validity is established by its corresponding proof.
+
+\subsection{Adding deficits on disjoint spatial supports}\label{subsec:directsum}
+The two-sided energy argument can be applied to finitely many shells at once. The quantities added are masses of the same deficit measure on disjoint spatial sets.
+The next proposition gives the precise statement; an example then shows why disjointness in product space does not suffice.
+\begin{proposition}\label{prop:directsum}
+Let $\mu\le\lambda$ be a fixed pair of positive measures. Let the
+$2J$ spatial sets in the finite collection $A_j,P_j$ be pairwise disjoint up to $\lambda$-null intersections.
+Suppose $\lambda(A_j),\lambda(P_j)<\infty$, and write $\nu=\lambda-\mu$ on the finite-measure union of these sets. The kernels $0\le K_j\le1$ are supported on $A_j\times P_j$.
+Suppose their $\lambda$ row and column integrals are both at most $D_j>0$, and their $\lambda$ row integrals are at least $r_j\ge0$ for $\lambda$-almost every point in $A_j$.
+If the $\mu$ row integrals are at most the same $\tau\ge0$ for $\mu$-almost every point in $A_j$, then
+\[
+ \nu\Bigl(\bigcup_j(A_j\cup P_j)\Bigr)
+ \ge\sum_j\frac{\lambda(A_j)(r_j-\tau)_+}{D_j}.
+\]
+\end{proposition}
+\begin{proof}
+In each layer, expand the difference using the same $\nu$:
+\[
+ E_{\lambda\lambda,j}-E_{\mu\mu,j}
+ =E_{\nu,\lambda,j}+E_{\mu,\nu,j}
+ \le D_j[\nu(A_j)+\nu(P_j)].
+\]
+The left side is at least $\lambda(A_j)(r_j-\tau)$. Since the deficit measure is nonnegative, the per-layer lower bound can be replaced by its positive part.
+Divide by the respective $D_j$ and add, using disjointness of all spatial supports.
+\end{proof}
+An increment from the original history can cross several shells, because each layer integrates only the portion in its own spatial sets.
+The total mass of these portions does not exceed the mass of that same increment. Row eligibility must still be proved separately for each layer in the same actual history.
+If the finite dilation satisfies $\lambda_{\mathfrak a}=c\lambda$ on these supports with
+$c\ge1$, then the exact layerwise lower bound is $\lambda(A_j)(cr_j-\tau)_+/D_j$.
+This is at least the original bound and can likewise be summed.
+
+Disjoint supports in product space are not enough. Take three pairwise disjoint unit intervals $A_1,A_2,P$.
+Let $\lambda$ be Lebesgue measure on their union and let $\mu$ have density $1$ on the two target intervals and $1/4$ on $P$. Set
+$K_j=\one_{A_j\times P}$.
+Both layers have $D_j=r_j=1$ and actual row integral $\tau=1/4$, but the common deficit is only $\nu(P)=3/4$.
+Summing the unadjusted lower bounds gives $3/2$.
+Thus, although $A_1\times P$ and $A_2\times P$ are disjoint, their shared spatial source support causes the same deficit to be counted twice.
+This explains the spatial disjointness requirement in the proposition.
+
+\subsection{A family of bounds with smaller thresholds}
+The antidiagonal energy estimate requires a relatively large threshold. The following bounds follow directly from the same finite covering argument
+and provide alternatives at smaller dimensions.
+\begin{theorem}\label{thm:constant-family}
+Let $Y\ge8$ be real and let $a_0,b_0,c_0$ be positive rationals satisfying
+$0<a_0<b_0<Y/2$, $0<c_0<Y/2$, and $(b_0+c_0)Y\ge1$.
+Put $g=b_0+c_0$ and assume
+\[
+ f_1=1-4g/Y>0,\quad f_2=1-\frac{2g^2}{1-b_0/Y}>0.
+\]
+Define
+\[
+ \begin{gathered}
+ K_A=\frac{c_0}{4(1+c_0/Y)},\quad C_0=f_1f_2,\quad D_0=C_0-\tfrac12e^{-9a_0Y/32},\\
+ K_P=(b_0-a_0)D_0-1/Y-3/(8Y^3).
+ \end{gathered}
+\]
+If $0<q<\min(K_A,K_P)$ and $t$ is as in \eqref{eq:large-parameters}, then for $L\ge\max(64,Y^2)$,
+\begin{equation}\label{eq:constant-family}
+ C_n<\Fcal(A_n(t),B_n(t)-qn/\sqrt L)<W_n-qn/\sqrt L.
+\end{equation}
+In particular, for $L\ge4096$ we have $C_n<W_n-n/(20\sqrt L)$.
+\end{theorem}
+\begin{proof}
+Write $y=\sqrt L$, $s=1+c_0/y$, $\eta=1-b_0/y$, $\eta'=1-a_0/y$, and $d_0=g/y$.
+From $3L/4<x<L$ and $n\ge L^2/2$ we obtain
+$1/2<\eta<\eta'<1$, $1<s<3/2<t$, and $\eta t>L/4\ge16>4$.
+We also have $nd_0\ge2y/Y\ge2$.
+Let $A_0\subset D$ consist of the points satisfying $1\le\norm w_\infty\le s$, having a negative coordinate of maximal absolute value, and satisfying
+\[
+ S(w)=\sum_i(|w_i|-\eta)_+\le4nd_0^2,\qquad
+ K(w)=\#\{i:|w_i|>\eta\}\le8nd_0.
+\]
+On a fixed negative face at radius $r\in[1,s]$, the conditional expectations give
+$\mathbb ES\le d_0+nd_0^2/2\le nd_0^2$ and
+$\mathbb EK\le1+nd_0\le2nd_0$.
+By Markov's inequality each bad event has probability at most $1/4$. Since the negative faces account for half of all faces,
+\[
+ \lambda(A_0)\ge\frac n4\log s
+ \ge\frac{c_0n}{4y(1+c_0/y)}\ge K_A n/y.
+\]
+On a negative maximal face, $1+r>\beta r$, so the points are indeed in $D$.
+
+For $w\in A_0$ and $\eta t<\rho<\eta't$, the normalized intersection lengths for the full capture box are
+$\ell_i=1-(|w_i|-\rho/t)_+/(2\rho)$.
+The sum of their losses is at most $2g^2/(1-b_0/Y)$, so each product obtained by omitting one coordinate is at least $f_2$.
+At least $2n-K(w)\ge2nf_1$ faces can be captured.
+Thus the full shell capture coefficient is at least $nC_0$.
+The original corner capture coefficient is at most $(n/2)e^{-9a_0Y/32}$, since
+\[
+ \frac{n-1}{2}(1/\rho-1/t)
+ \ge\frac{(1-1/n)xa_0}{2y\eta'}\ge9a_0y/32\ge9a_0Y/32.
+\]
+Subtracting all original corner capture from the full local capture still gives a lower bound for capture within $D$.
+Since $K_P>q>0$ implies $D_0>0$, we can use
+$\log(\eta'/\eta)\ge(b_0-a_0)/y$ to obtain captured mass at least
+$(b_0-a_0)D_0n/y$ within $D$.
+
+Now shrink the capture coefficient from $\beta$ to $\kappa=\beta-n^{-3}$.
+Each normalized intersection length is Lipschitz in this coefficient with constant at most $1/2$.
+Summing the differences of products bounds the loss on retained faces by $n^2\zeta/2$, since the radial logarithmic interval has length less than $1$.
+The logarithmic interval in which a second face is lost has length at most $2t\zeta$ per coordinate, giving at most $nt\zeta$ in additional loss.
+The total loss is therefore at most $3/(2n)\le[3/(8Y^3)]n/y$.
+Intersecting with the fixed set $D$ can only shrink the difference of the two capture sets.
+Consequently, with
+\[
+ P_\kappa(w)=\{z\in D:\eta t<\norm z_\infty<\eta't,
+                   \ \norm{z-w}_\infty<\kappa\norm z_\infty\},
+\]
+we have $\lambda(P_\kappa(w))-\tau\ge K_Pn/y$, where
+$\tau=\sqrt{A_n(t)(B_n(t)-qn/y)}\le n/L\le n/(Yy)$.
+The radicand is positive, since $q<K_A<c_0/4<Y/8$ implies $qn/y<n/8<B_n$.
+
+For finite $a\ge8n^4$, \eqref{eq:guard} and the exact scale factor \eqref{eq:exact-scaling} still apply.
+The actual target term has radius less than $\alpha+s<3$, and the actual source terms have radii greater than $\eta t>4$.
+Eligibility for that same target term thus gives $\mu_a(P_\kappa(w))\le\tau$.
+If the total deficit were less than $qn/y$, then $\lambda_a(A_0)>qn/y$ would imply that
+some actual target term has positive mass in $A_0$.
+At any actual point $w$ of that term in $A_0$,
+\[
+ \mu_a(P_\kappa(w))\ge\lambda_a(P_\kappa(w))-(\lambda_a-\mu_a)(\R^n)>\tau,
+\]
+a contradiction. The argument fixes just one actual point and needs no selector.
+We can therefore subtract $qn/y$ from the uncaptured weight. The finite covering estimate and the limit $a\to\infty$ give the first inequality nonstrictly.
+For the strict inequality as stated, choose $q<q_*<\min(K_A,K_P)$, apply the preceding bound to $q_*$,
+and use the strict increase of $\Fcal$ in its second argument.
+The second strict inequality follows from Lemma~\ref{lem:W} and the exact difference exceeding $qn/y$.
+
+Finally set $Y=64$, $a_0=1/10$, $b_0=29/100$, and $c_0=21/100$.
+Direct rational arithmetic gives $K_A=336/6421>1/20$ and $C_0=98301/203872$.
+The positive terms of the Taylor series give
+$e^{9/5}>\sum_{j=0}^6(9/5)^j/j!=7542629/1250000>6$, and hence
+\[
+ K_P>\frac{19}{100}\left(\frac{98301}{203872}-\frac1{12}\right)
+       -\frac1{64}-\frac3{8\cdot64^3}
+ =\frac{12055437337}{200414330880}>\frac1{20}.
+\]
+This choice satisfies all the strict conditions.
+\end{proof}
+
+These parameter bounds concern the same $C_n$. At each dimension, take the minimum among the applicable explicit bounds, Theorem~C, and the smaller-threshold family above.
+
+\subsection{A leading-order limitation of the pointwise overlap estimate}
+The two-sided energy argument removes some of the overlap between small-radius targets and large-radius sources.
+We now show that the same selection algorithm still admits actual finite histories whose pointwise overlap in the outer shell has leading term $n\log n$.
+This limits improvements based on pointwise estimates for this algorithm; it does not give a lower bound for $C_n$.
+\begin{proposition}\label{prop:barrier}
+Fix an integer $n\ge3$, $t>S\ge2$, and $\tau>0$. As before, let $\beta=1+1/t$.
+Set
+\[
+ \dint\nu(z)=2^{-n}m(z)^{-n}\one_{D\cap\{S<m(z)<t\}}\dint z,
+ \quad M=\nu(\R^n),\quad M_0=n\log(t/S),
+ \quad\Gamma=\frac{(n-2)S}{16t}.
+\]
+For every $\varepsilon>0$ there exists $a_0$ such that, for every real $a\ge a_0$, there is a finite family of input cubes with the following properties.
+The algorithm selects every cube, the actual increments are pairwise disjoint, and every $aQ_j$ contains $0$.
+The last cube has radius $1$ and positive weight. All preceding radii exceed $S$, none of the preceding $bQ_j$ captures the last center, and
+\begin{equation}\label{eq:barrier}
+ W(0)\ge M-\frac{4M_0^2e^{-\Gamma}}\tau-\varepsilon
+ \ge B_n(t)-1-n\log S-\frac{4M_0^2e^{-\Gamma}}\tau-\varepsilon.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Define the full source potential by
+$T(w)=\int\one_{\{\norm{z-w}_\infty<\beta m(z)\}}\dint\nu(z)$.
+First dominate each of the two measures by the full shell measure on $S<\norm z_\infty<t$, of mass $M_0$.
+Condition on two radii $s\le\rho$ and the corresponding faces that realize the maximum norm. At least $n-2$ coordinate pairs are still independent uniform pairs
+$Z\in[-\rho,\rho]$, $U\in[-s,s]$.
+Regardless of which radius belongs to the source, capture implies $|Z-U|<\beta\rho$.
+Computing the areas of the two corner triangles gives
+\[
+ \mathbb P(|Z-U|\ge\beta\rho)=\frac{(s-\rho/t)^2}{4s\rho}
+ \ge\frac{s}{16\rho},
+\]
+since $\rho/t\le1\le s/2$.
+Hence the conditional capture probability is at most $e^{-(n-2)s/(16\rho)}\le e^{-\Gamma}$.
+Integration gives $\int T\dint\nu\le M_0^2e^{-\Gamma}$, and Markov's inequality yields
+\[
+ \nu\{T\ge\tau/4\}\le4M_0^2e^{-\Gamma}/\tau.
+\]
+The potential $T$ is continuous: on each maximum-coordinate cone, the capture boundary lies in finitely many hyperplanes of the form
+$z_i-w_i=\pm\beta(\pm z_j)$. Their normals are nonzero, so the hyperplanes have Lebesgue measure zero
+and dominated convergence applies. Thus
+$G=D\cap\{S<\norm w_\infty<t\}\cap\{T(w)<\tau/4\}$ is open.
+
+If $M-4M_0^2e^{-\Gamma}/\tau-\varepsilon\le0$, the single final cube of radius $1$ suffices.
+Otherwise, choose finitely many separated, closed, axis-parallel boxes whose union $K$ is compactly contained in $G$ and satisfies
+$\nu(K)\ge\nu(G)-\varepsilon/4$.
+Subdivide the boxes so that each box $P_l$ can be assigned a constant radius $R_l$ with
+$S<R_l<t$ and $0<R_l-m(p)\le\eta_0$ for $p\in P_l$, where $\eta_0$ can be arbitrarily small.
+Since $K$ is compactly contained in the strict corner region, we can also fix $u_\eta=(1-\eta)\one$ so that
+\[
+ \norm{u_\eta-p}_\infty>\beta R_l\qquad(p\in P_l).
+\]
+Define the box model
+\[
+ T_R(w)=\sum_l\int_{P_l}\frac{\one_{\{\norm{p-w}_\infty<\beta R_l\}}}{(2R_l)^n}\dint p.
+\]
+Its density is no larger than the original one, and the increased capture radius adds only boundary layers.
+On a fixed cone these layers lie in finitely many hyperplane slabs of width $O(\eta_0/(\beta-1))$.
+The normals are nonzero and the support is bounded, so their total mass is at most $C(n,t,S,\beta)\eta_0$, uniformly in $w$.
+Choose $\eta_0$ sufficiently small that $T_R<\tau/2$ on $K$ and
+$\sum_l|P_l|/(2R_l)^n\ge\nu(K)-\varepsilon/4$.
+
+Tile with lattice cubes of side length $2R_l/a$ and retain only the cells fully contained in $P_l$. Denote their centers by $p_i$.
+Define the input cubes $Q_i=Q(ap_i,R_l)$.
+These open cubes are pairwise disjoint, so each actual increment is the cube itself and each weight is exactly $a^{-n}$.
+The inequality $\norm{p_i}_\infty<R_l$ ensures $0\in aQ_i$.
+For any center $w$, if $\norm{w-p_i}_\infty<\beta R_l$, the entire associated lattice cell lies in
+$Q(w,\beta R_l+R_l/a)$.
+Hence the full discrete source load is at most
+\[
+ \sum_l\int_{P_l}\frac{\one_{\{\norm{w-p}_\infty<\beta R_l+R_l/a\}}}{(2R_l)^n}\dint p
+ =T_R(w)+O(1/a),
+\]
+Boundary strips of the fixed boxes control the error uniformly in $w$.
+For large $a$, the full source load at every retained center is strictly below $\tau$, so every retained center is eligible at every selection step.
+The algorithm therefore selects all these cubes in nonincreasing order of radius.
+Add $Q_k=Q(au_\eta,1)$. For large $a$ this cube is disjoint from the source cubes,
+contains $0$ after dilation by $a$, has weight $a^{-n}>0$, and has strictly smallest radius.
+No preceding cube captures its center, so it is selected as well.
+
+As $a\to\infty$, the total weight of the retained cells tends to $\sum_l|P_l|/(2R_l)^n$.
+The choices controlling the successive mass losses give the first inequality in \eqref{eq:barrier}.
+The omitted unit core has mass at most $1$, and the shell $1<m\le S$ has mass at most $n\log S$.
+Therefore $M\ge B_n(t)-1-n\log S$, giving the second inequality.
+The boxes, radii, and positive gaps are all chosen for fixed $n,t,S,\tau,\varepsilon$ before choosing $a_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:leading-barrier}
+Fix $C\ge0$. If $n/L^C\le t\le nL^C$ and $\tau\ge1$, there is an actual history as above satisfying
+\[
+ W(0)\ge n\log n-O_C(n\log\log n)-o(1)-\varepsilon.
+\]
+Thus in this parameter window, no pointwise load bound valid for all original histories of the same algorithm can remove a fixed positive fraction of $n\log n$.
+\end{corollary}
+\begin{proof}
+Take $S=L^{C+3}$. For sufficiently large $n$, $2<S<t$, $\Gamma\ge cL^3$, and $M_0\le2nL$.
+Hence $4M_0^2e^{-\Gamma}/\tau=o(1)$ uniformly in the window.
+Lemma~\ref{lem:integral-uniform} gives $B_n(t)=nL+O_C(n\log L)$, and substituting into the proposition gives the claim.
+\end{proof}
+This limitation leaves open approaches that combine the covering measure with information about a common witnessing input or that change the selection rule and weights.
+The following fixed-level example distinguishes a high pointwise load from a large weak-type ratio.
+Let $f\ge0$ have mass $M_f$ and be supported in $(-\varepsilon_f,\varepsilon_f)^n$.
+Fix $n,M_f,\lambda>0$ and set $R_0=(M_f/\lambda)^{1/n}/2$. Then
+\[
+ Q(0,[R_0-\varepsilon_f]_+)\subset\{M_nf>\lambda\}
+ \subset Q(0,R_0+\varepsilon_f)
+\]
+up to boundary sets. For the left inclusion, use a witnessing radius strictly between $\norm x_\infty+\varepsilon_f$ and $R_0$.
+For the right inclusion, a witnessing radius must be at least $\norm x_\infty-\varepsilon_f$.
+Thus
+\[
+ \left(\frac{[R_0-\varepsilon_f]_+}{R_0}\right)^n
+ \le\frac{\lambda|\{M_nf>\lambda\}|}{M_f}
+ \le\left(\frac{R_0+\varepsilon_f}{R_0}\right)^n\longrightarrow1.
+\]
+A single input of this type with small support can simultaneously witness the finite star family constructed in the proposition.
+Take $M_f>\lambda(2aR_{\max})^n$ and put the support in a common interior neighborhood of all of the finitely many $aQ_j$.
+The ratio here is taken at fixed level $\lambda$; the full weak-type norm remains invariant under dilation.
+To reduce the leading coefficient further, one must therefore keep track of joint constraints between the witnessing input and covering efficiency, beyond pointwise overlap alone.
+\begin{thebibliography}{9}
+\bibitem{SS83}
+E. M. Stein and J. O. Str\"omberg,
+\emph{Behavior of maximal functions in $\mathbf R^n$ for large $n$},
+Arkiv f\"or Matematik \textbf{21} (1983), 259--269.
+\href{https://doi.org/10.1007/BF02384314}{doi:10.1007/BF02384314}.
+
+\bibitem{Aldaz20}
+J. M. Aldaz,
+\emph{Kissing numbers and the centered maximal operator},
+arXiv:1811.10478v2, 10 March 2020.
+\url{https://arxiv.org/abs/1811.10478v2}.
+
+\bibitem{Aldaz17}
+J. M. Aldaz,
+\emph{The Stein--Str\"omberg covering theorem in metric spaces},
+Journal of Mathematical Analysis and Applications \textbf{449} (2017), no.~2, 1741--1753.
+\href{https://doi.org/10.1016/j.jmaa.2016.11.070}{doi:10.1016/j.jmaa.2016.11.070}.
+Theorem 5.2 is quoted from arXiv:1605.05596v2, 7 January 2017.
+
+\end{thebibliography}
+\end{document}

@@ -1,43 +1,45 @@
-# 中心立方体极大算子的覆盖估计与一般高维弱型上界
+# Covering Estimates and High-Dimensional Upper Bounds for the Centered Cubic Maximal Operator
 
-设 $C_n$ 为 $\mathbb R^n$ 上关于 Lebesgue 测度的中心、轴平行立方体极大算子的最优弱型 $(1,1)$ 常数。
+[Paper (English)](paper/manuscript-en.pdf) · [Chinese](paper/manuscript-zh.pdf) · [English LaTeX](paper/source/main-en.tex) · [Chinese LaTeX](paper/source/main.tex) · [Bounds by dimension](paper/dimension-table.md) · [Reproduction guide](verification/README.md) · [Citation](#citation)
 
-## 一般高维上界
+Zhihao Zheng<sup>1</sup>, Haotian Tang<sup>2</sup>, and Yibo Peng<sup>2</sup>
 
-记 $L=\log n$、$T_n=nL-n\log L$，对数均为自然对数。经典比较界包括 Stein–Strömberg 对一般对称凸体的 $O(n\log n)$，以及 Aldaz 对范数球的 $(2+3\varepsilon)n\log n$（固定 $\varepsilon>0$，充分大维数）。[Stein–Strömberg](https://doi.org/10.1007/BF02384314) · [Aldaz，定理 5.2](https://arxiv.org/abs/1605.05596v2)
+<sup>1</sup> School of Physics and Astronomy, Beijing Normal University<br>
+<sup>2</sup> School of Mathematical Sciences, Beijing Normal University
 
-| 轮次 | 结论 | 适用门槛 | v1.0.0 PDF |
-|---|---|---|---|
-| R77 | $C_n<T_n-\frac{47}{250}n$、$C_n<T_n-\frac{23}{100}n$、$C_n<T_n-\frac{1}{40}n$。 | 依次为 $L\ge8192$、$L\ge2^{30}$、$L\ge2^{20}$。 | 收录，见 [PDF](https://github.com/alizeisnotalice/centered-cube-covering-upper-bounds/blob/v1.0.0/paper/manuscript-zh.pdf)。 |
-| [R90](https://github.com/alizeisnotalice/Math-Research/blob/615aafe8e60af429430ff460e35999ab56a98716/cube-dim-7-bounds/upper/round090/PRIMARY_ACCEPTANCE.md) | $\limsup_{n\to\infty}(C_n-T_n)/n\le\log(1-\log 2)=-c_\infty$，其中 $c_\infty\approx1.181387$。 | 每个固定 $\varepsilon>0$，充分大 $n$ 有 $C_n<T_n-(c_\infty-\varepsilon)n$。维数门槛依赖 $\varepsilon$。 | 仅见后续研究记录。 |
-| [R91](https://github.com/alizeisnotalice/Math-Research/blob/615aafe8e60af429430ff460e35999ab56a98716/cube-dim-7-bounds/upper/round091/PRIMARY_ACCEPTANCE.md) | $C_n<T_n-\frac{11}{10}n$。 | 每个满足 $L\ge2^{33}$ 的整数 $n$。 | 仅见后续研究记录。 |
+This paper uses a covering argument to bound the optimal weak-type $(1,1)$ constant $C_n$ of the centered Hardy–Littlewood maximal operator over axis-parallel cubes in $\mathbb R^n$ with Lebesgue measure.
 
-R90 给出渐近修正，R91 给出显式门槛下的逐维保证。
+## Main result
 
-## 有限维上界
+For every integer $n$ with $\log n\ge8192$, the paper proves
 
-下表列 R77 覆盖公式给出的上界。旧比较界是 [Aldaz 推论 3.5](https://arxiv.org/html/1811.10478v2) 的 $2^n$，两者可取较小值，因此二维用 $4$、三维用 $8$。[各维参数与全表复算](verification/README.md#有限维复算)
+$$
+C_n<n\log n-n\log\log n-\frac{47}{250}n.
+$$
 
-| 维数 $n$ | R77 上界 | 维数 $n$ | R77 上界 | 维数 $n$ | R77 上界 |
-|---:|---:|---:|---:|---:|---:|
-| 2 | 4.0055223599 | 3 | 10.1606142881 | 4 | 13.6947031585 |
-| 5 | 17.244239655 | 6 | 20.8636057626 | 7 | 24.554960525965 [证书与命令](verification/README.md#七维证书与命令) |
-| 8 | 28.3136303196 | 9 | 32.134075444 | 10 | 36.0111579946 |
-| 11 | 39.9403799723 | 12 | 43.917858421 | 13 | 47.9402399949 |
-| 14 | 52.0046124277 | 15 | 56.1084279254 | 16 | 60.249440557 |
-| 17 | 64.4256560308 | 18 | 68.6352915288 | 19 | 72.8767434566 |
-| 20 | 77.1485613646 | 32 | 130.3902029721 | 64 | 284.3700455693 |
+Let $T_n=n\log n-n\log\log n$. The paper gives two additional explicit estimates.
 
-## 从这里读／如何引用
+| Range | Bound |
+|---|---|
+| $\log n\ge 2^{20}$ | $C_n<T_n-n/40$ |
+| $\log n\ge 2^{30}$ | $C_n<T_n-23n/100$ |
 
-引用 R77 论文时使用固定版本的 BibTeX。引用 R90 或 R91 时使用上表所链的对应轮次记录。[v1.0.0 发布页（R77）](https://github.com/alizeisnotalice/centered-cube-covering-upper-bounds/releases/tag/v1.0.0) · [中文 PDF](https://github.com/alizeisnotalice/centered-cube-covering-upper-bounds/blob/v1.0.0/paper/manuscript-zh.pdf) · [BibTeX](https://github.com/alizeisnotalice/centered-cube-covering-upper-bounds/blob/v1.0.0/paper/citation.bib)
+## Finite-dimensional bounds
 
-## 作者
+The covering formula can be evaluated at a fixed dimension. For example, it gives $C_7<24.554960525965$. The table records 21 evaluations. In any given dimension one can take the smaller of the tabulated value and [Aldaz's bound](https://arxiv.org/html/1811.10478v2) $2^n$. [Full table](paper/dimension-table.md) · [Seven-dimensional certificate and command](verification/README.md#七维证书与命令)
 
-1. 郑之浩，北京师范大学物理与天文学院 2026 级本科生
-2. 唐浩天，北京师范大学数学科学学院 2024 级本科生
-3. 彭奕博，北京师范大学数学科学学院 2025 级本科生
+## Subsequent estimates
 
-## 复现与证明材料
+Subsequent work gives the asymptotic bound $\limsup_{n\to\infty}(C_n-T_n)/n\le \log(1-\log 2)$. A separate estimate gives $C_n<T_n-11n/10$ for every integer $n$ satisfying the explicit threshold $\log n\ge 2^{33}$. These estimates are documented in the linked notes. [Asymptotic proof](https://github.com/alizeisnotalice/Math-Research/blob/615aafe8e60af429430ff460e35999ab56a98716/cube-dim-7-bounds/upper/round090/general_s/PROOF.md) · [Explicit estimate](https://github.com/alizeisnotalice/Math-Research/blob/615aafe8e60af429430ff460e35999ab56a98716/cube-dim-7-bounds/upper/round091/REPORT.md)
 
-有限维数值可用有理算术复算。Lean 核验覆盖费用的平衡步骤，任意输入及全尺度的覆盖证明见论文。[复现说明](verification/README.md) · [各维数参数](paper/dimension-table.md) · [LaTeX 源码](paper/source/)
+## Reproduction
+
+From the repository root, run the following command to verify the full table using exact rational arithmetic. The reproduction guide covers manuscript builds and describes the scope of the Lean verification. [Reproduction guide](verification/README.md)
+
+```sh
+python3 verification/verify_constant.py --table
+```
+
+## Citation
+
+Use the [BibTeX entry](https://github.com/alizeisnotalice/centered-cube-covering-upper-bounds/blob/v1.0.0/paper/citation.bib) for the archived paper in [v1.0.0](https://github.com/alizeisnotalice/centered-cube-covering-upper-bounds/releases/tag/v1.0.0). Cite the individual notes for the subsequent estimates.
