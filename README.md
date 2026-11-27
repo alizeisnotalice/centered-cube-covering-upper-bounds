@@ -43,3 +43,12 @@ python3 verification/verify_constant.py --table
 ## Citation
 
 Use the [BibTeX entry](https://github.com/alizeisnotalice/centered-cube-covering-upper-bounds/blob/v1.0.0/paper/citation.bib) for the archived paper in [v1.0.0](https://github.com/alizeisnotalice/centered-cube-covering-upper-bounds/releases/tag/v1.0.0). Cite the individual notes for the subsequent estimates.
+
+
+## Verified Lean proof / 已验收的 Lean 证明
+
+[Original all-dimensional covering theorem / 原文全维度覆盖上界](lean/verified/covering-exact/README.md).
+For every integer dimension `n ≥ 1` and every real `t > 1`, Lean checks the
+original `B_n(t) > 0` and `C_n ≤ (√A_n(t) + √B_n(t))²`. This is the exact
+parameterized manuscript bound, not a claim that `C_n ≤ n log n` in every
+dimension. Entrypoint: [ExactMain.lean](lean/verified/covering-exact/ExactMain.lean).

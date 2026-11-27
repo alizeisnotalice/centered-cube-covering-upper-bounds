@@ -1,0 +1,217 @@
+Public paper pin: 45c89d90420220762979f3db581c0ee622ad51ad
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Clean build: no preexisting project oleans; only Mathlib dependencies precompiled.
+'CenteredCubeCovering.uncaptured_source_radius_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.uncaptured_point_in_cut_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.volume_dilation_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.disjoint_increment_radial_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+UncapturedAggregate.lean:68:12: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_smul, mul_inv_cancel₀ hd.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CenteredCubeCovering.uncaptured_subfamily_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this:
+  [apply] abel_nf
+'CenteredCubeCovering.image_sub_eq_preimage_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.volume_normalize_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.normalized_inc_weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.mem_openCube_radius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.norm_normalize_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.rejected_cube_subset_next_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.rejected_cube_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+upstream/lean/Greedy.lean:68:13: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+upstream/lean/Greedy.lean:69:13: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+upstream/lean/Greedy.lean:83:13: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+upstream/lean/Greedy.lean:90:13: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+upstream/lean/Greedy.lean:138:15: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+GreedyRejection.lean:45:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+GreedyRejection.lean:72:17: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'CenteredCubeCovering.selectAux_extends_picked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.selectAux_rejected_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixWeights.lean:23:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PrefixWeights.lean:23:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PrefixWeights.lean:37:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+PrefixWeights.lean:37:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'CenteredCubeCovering.prefix_getD_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.increment_eq_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.incWeight_eq_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.greedy_rejected_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.integrated_dilation_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.finite_cover_of_rejected_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreedyCover.lean:23:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+GreedyCover.lean:35:17: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'CenteredCubeCovering.mem_selectAux_or_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.greedy_cover_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExactUncaptured.lean:101:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'CenteredCubeCovering.uncaptured_actual_of_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.eligible_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.ValidEligibilityHistory.snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreedyChronology.lean:33:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+GreedyChronology.lean:54:17: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'CenteredCubeCovering.selectAux_valid_and_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.greedySelect_valid_and_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CapturedLoad.lean:48:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'CenteredCubeCovering.captured_weight_le_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.incWeight_le_inverse_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.greedy_point_load_of_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.openCube_subset_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.restrict_openCube_eq_restrict_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.cubeAverage_eq_openCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+WitnessLoad.lean:50:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'CenteredCubeCovering.witness_load_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+RadialBound.lean:97:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+RadialBound.lean:127:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'CenteredCubeCovering.measureReal_radial_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.radial_lintegral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.positiveSector_is_captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.core_is_captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.positiveSector_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShellReflection.lean:72:70: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'CenteredCubeCovering.reflect_uncaptured_lintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExactShellBound.lean:88:32: warning: This simp argument is unused:
+  F
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tsum_fintype, g, hsector]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CenteredCubeCovering.exact_shell_bound_of_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.positiveSectorIntegral_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.cost_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.balanced_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.cost_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.cost_sub_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.cost_at_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.lt_of_discriminant_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.lt_of_discriminant_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+upstream/lean/Limit.lean:26:19: warning: Variable name `hρt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hρt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+upstream/lean/Limit.lean:52:28: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+upstream/lean/FiniteLimit.lean:41:15: warning: Variable name `htau` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _htau
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ShellParameters.lean:28:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ShellParameters.lean:28:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CenteredCubeCovering.exact_shell_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.isOpen_lt_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.measurableSet_lt_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.weakConstant_le_of_finiteCoverBound_unconditional_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ExactMain.lean:88:65: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+ExactMain.lean:88:61: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ExactMain.lean:88:65: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CenteredCubeCovering.exact_finite_bound_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.exact_finite_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CenteredCubeCovering.main_covering_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh source verification passed for 38
+Independent log scan: no errors, sorryAx, native_decide or custom axioms.
